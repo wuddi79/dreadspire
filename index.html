@@ -142,6 +142,9 @@ table.sc{margin:8px auto;border-collapse:collapse;font-size:13px}table.sc td,tab
 .irow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.4fr) auto;gap:8px;align-items:baseline;width:100%;text-align:left;padding:4px 8px;font-size:13px}
 .slotrow{grid-template-columns:54px minmax(0,1.7fr) minmax(0,1fr) auto}
 .slotrow .in{white-space:normal;overflow:visible}
+.mrow{display:flex;gap:4px;align-items:stretch}.mrow .irow{flex:1;min-width:0;width:auto}
+.mkb{font-size:11px;padding:2px 8px;white-space:nowrap}.mkb.on{border-color:var(--gold);color:#fff;background:linear-gradient(#5a3a10,#3a2408)}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 6px}.chip{font-size:11px;padding:2px 8px}.chip.on{border-color:var(--gold);color:#fff;background:linear-gradient(#5a1a1a,#341010)}
 .irow.empty{background:rgba(0,0,0,.25);border:2px groove var(--edge2);color:var(--mute)}
 .irow .in{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .irow .is{color:var(--mute);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -336,6 +339,8 @@ table.sc{margin:8px auto;border-collapse:collapse;font-size:13px}table.sc td,tab
  <p class="story">In jeder Ebene wartet Borin, Händler und Schmied, in einer Sackgasse. Dort kauft und verkauft ihr Ausrüstung und verbessert sie bis +3. Waffen, Rüstungen, Helme, Schilde und Schmuck gibt es in fünf Materialstufen von Bronze bis Blutstahl. Nicht jede Klasse darf alles tragen: Magier tragen keine Schilde, nur Krieger führen die Streitaxt. Eisenerz, Tierhaut und Magiekristall erbeutet ihr bei Gegnern und in Truhen.</p>
  <h1 style="font-size:1.05rem;margin-top:14px">Proviant, Wunden und Gift</h1>
  <p class="story">Äpfel, Pökelfleisch und Wasser füllen Leben. Ihr findet sie in Kisten, kauft sie bei Borin, und von erlegten Tieren bleibt rohes Fleisch, das vergiften kann. Treffer können Wunden öffnen: Ein Verband heilt sie, sonst entzünden sie sich und enden nach einigen Minuten im Wundstarrkrampf, den nur ein Gegengift heilt. Gift von Gegnern, Fallen und verdorbenem Essen heilt das Gegengift ebenfalls. Krankheiten töten nicht von selbst, schwächen aber Leben und Tempo.</p>
+ <h1 style="font-size:1.05rem;margin-top:14px">Bosse</h1>
+ <p class="story">Die großen Gegner haben eine Lebensleiste am unteren Bildrand. Holt ein Boss zum Schlag aus („SCHLAG!“), tretet einen Schritt zurück: Dann geht der Erdstoß ins Leere. Ein Schutzschild (blaue Leiste) schluckt fast allen Schaden, wartet ihn ab. Der Knochenfürst und der Nachtmahr stehen nach dem ersten Tod noch einmal auf, Nachtmahr und Zendrak teleportieren sich hinter euch.</p>
  <h1 style="font-size:1.05rem;margin-top:14px">Erfahrung, Zauber und Verhandeln</h1>
  <p class="story">Besiegte Gegner geben Erfahrung. Jede Stufe bringt 3 Attributpunkte (Stärke, Vitalität, Geist, Geschick) und 1 Zauberpunkt, bis Stufe 15. Neue Zauber lernt ihr im Zauberbuch (B) mit Zauberpunkten oder sofort mit Zauberrollen vom Händler. Dort legt ihr auch fest, welche drei Zauber auf Z, X und C liegen.</p>
  <p class="story">Räuber, Söldner, Kultisten und Dunkelmagier sind Menschen. Sprecht sie mit T oder F an: Ihr könnt sie bestechen, einschüchtern oder bei ihnen handeln. Wer friedlich ist, wird erst feindlich, wenn ihr ihn wirklich angreift. Friedliche Lösungen bringen ebenfalls Erfahrung.</p>
@@ -368,27 +373,29 @@ const MTYPEN={
   raeuber:{id:'raeuber',name:'Räuber',hp:28,dmg:[3,7],def:1,spd:560,atk:1100,sight:8,xp:16,scale:.85,human:true,bribe:30,refuse:0,trade:true},
   soeldner:{id:'soeldner',name:'Söldner',hp:52,dmg:[5,10],def:3,spd:650,atk:1300,sight:9,xp:28,scale:.95,human:true,bribe:70,refuse:.15,trade:true},
   kultist:{id:'kultist',name:'Kultist',hp:34,dmg:[5,10],def:0,spd:700,atk:2000,sight:9,xp:26,scale:.9,ranged:true,human:true,bribe:90,refuse:1,trade:false},
-  haeuptling:{id:'haeuptling',name:'Orkhäuptling',hp:120,dmg:[7,13],def:4,spd:700,atk:1400,sight:9,xp:90,scale:1.15,mini:true,enrage:.5,drop:'erz'},
-  knochenfuerst:{id:'knochenfuerst',name:'Knochenfürst',hp:150,dmg:[6,12],def:3,spd:750,atk:1600,sight:10,xp:110,scale:1.1,undead:true,ranged:true,mini:true,summon:{at:.5,t:'skelett',n:2},drop:'kristall'},
+  haeuptling:{id:'haeuptling',name:'Orkhäuptling',hp:120,dmg:[7,13],def:4,spd:700,atk:1400,sight:9,xp:90,scale:1.15,mini:true,enrage:.5,drop:'erz',slam:{every:9000},intro:'Der Orkhäuptling brüllt und schwingt seine Keule!'},
+  knochenfuerst:{id:'knochenfuerst',name:'Knochenfürst',hp:150,dmg:[6,12],def:3,spd:750,atk:1600,sight:10,xp:110,scale:1.1,undead:true,ranged:true,mini:true,summon:{at:.5,t:'skelett',n:2},drop:'kristall',revive:.4,intro:'Der Knochenfürst erhebt sich aus dem Staub. Er stirbt nicht beim ersten Mal.'},
   fledermaus:{id:'fledermaus',name:'Riesenfledermaus',hp:16,dmg:[3,7],def:0,spd:330,atk:900,sight:10,xp:16,scale:.55,float:true},
   ghul:{id:'ghul',name:'Ghul',hp:56,dmg:[6,12],def:2,spd:640,atk:1200,sight:9,xp:36,scale:.95,undead:true,poison:true},
   golem:{id:'golem',name:'Steingolem',hp:100,dmg:[9,16],def:9,spd:950,atk:1800,sight:7,xp:55,scale:1.2,spellMul:1.6},
   irrlicht:{id:'irrlicht',name:'Irrlicht',hp:34,dmg:[5,10],def:0,spd:480,atk:1300,sight:10,xp:34,scale:.6,float:true,ranged:true,spellMul:.3},
   orkbogen:{id:'orkbogen',name:'Orkbogenschütze',hp:46,dmg:[7,13],def:2,spd:700,atk:1800,sight:10,xp:38,scale:1,ranged:true},
-  trollkoenig:{id:'trollkoenig',name:'Trollkönig',hp:270,dmg:[11,19],def:5,spd:850,atk:1600,sight:9,xp:190,scale:1.3,mini:true,enrage:.35,summon:{at:.5,t:'troll',n:2},drop:'haut'},
-  gruftwaechter:{id:'gruftwaechter',name:'Gruftwächter',hp:320,dmg:[10,18],def:8,spd:900,atk:1700,sight:9,xp:240,scale:1.2,undead:true,mini:true,summon:{at:.5,t:'ghul',n:2},enrage:.3,drop:'erz'},
-  blutritter:{id:'blutritter',name:'Blutritter',hp:380,dmg:[13,22],def:7,spd:700,atk:1400,sight:10,xp:300,scale:1.15,mini:true,enrage:.5,drain:true,drop:'kristall'},
-  zendrak:{id:'zendrak',name:'Zendrak, der Blutmagier',hp:560,dmg:[14,26],def:6,spd:750,atk:1400,sight:14,xp:900,scale:1.2,ranged:true,boss:true,summon:{at:.66,t:'kultist',n:3},enrage:.33,drain:true}
+  trollkoenig:{id:'trollkoenig',name:'Trollkönig',hp:270,dmg:[11,19],def:5,spd:850,atk:1600,sight:9,xp:190,scale:1.3,mini:true,enrage:.35,summon:{at:.5,t:'troll',n:2},drop:'haut',slam:{every:8000},intro:'Der Trollkönig stampft heran. Der Boden zittert.'},
+  gruftwaechter:{id:'gruftwaechter',name:'Gruftwächter',hp:320,dmg:[10,18],def:8,spd:900,atk:1700,sight:9,xp:240,scale:1.2,undead:true,mini:true,summon:{at:.5,t:'ghul',n:2},enrage:.3,drop:'erz',shield:{at:.6,ms:5000},slam:{every:11000},intro:'Der Gruftwächter erwacht. Rost und Totenlicht umgeben ihn.'},
+  blutritter:{id:'blutritter',name:'Blutritter',hp:380,dmg:[13,22],def:7,spd:700,atk:1400,sight:10,xp:300,scale:1.15,mini:true,enrage:.5,drain:true,drop:'kristall',shield:{at:.4,ms:5000},slam:{every:10000},intro:'Der Blutritter zieht sein Schwert und salutiert dem Tod.'},
+  aschekoenig:{id:'aschekoenig',name:'Aschekönig',hp:340,dmg:[12,20],def:10,spd:900,atk:1600,sight:9,xp:260,scale:1.35,mini:true,enrage:.3,slam:{every:7000},shield:{at:.5,ms:5000},drop:'erz',intro:'Der Aschekönig bricht aus der Wand. Staub rieselt von seiner Krone.'},
+  nachtmahr:{id:'nachtmahr',name:'Nachtmahr',hp:300,dmg:[11,19],def:3,spd:560,atk:1300,sight:11,xp:280,scale:1.2,undead:true,float:true,ranged:true,mini:true,blink:8000,revive:.35,enrage:.25,drop:'kristall',intro:'Ein Schatten löst sich von der Decke: der Nachtmahr.'},
+  zendrak:{id:'zendrak',name:'Zendrak, der Blutmagier',hp:560,dmg:[14,26],def:6,spd:750,atk:1400,sight:14,xp:900,scale:1.2,ranged:true,boss:true,summon:{at:.66,t:'kultist',n:3},enrage:.33,drain:true,blink:11000,shield:{at:.5,ms:6000},slam:{every:12000},intro:'Zendrak lacht: Endlich Besuch für meinen Blutstein!'},
 };
 const SPAWNS=[null,
   {ratte:4,goblin:3,skelett:2,schuetze:1,raeuber:2},
   {spinne:3,skelett:3,ork:3,schuetze:2,geist:1,raeuber:2,soeldner:2,kultist:1,haeuptling:1},
   {ork:3,geist:3,troll:2,magier:3,skelett:2,soeldner:2,kultist:2,knochenfuerst:1},
   {ork:3,troll:2,geist:2,magier:2,soeldner:2,kultist:2,skelett:2,fledermaus:3,trollkoenig:1},
-  {ghul:4,fledermaus:3,skelett:3,orkbogen:3,golem:2,irrlicht:2,soeldner:2,raeuber:2,knochenfuerst:1,haeuptling:1},
+  {ghul:4,fledermaus:3,skelett:3,orkbogen:3,golem:2,irrlicht:2,soeldner:2,raeuber:2,knochenfuerst:1,haeuptling:1,aschekoenig:1},
   {ghul:4,golem:3,irrlicht:3,orkbogen:3,troll:3,magier:3,kultist:3,fledermaus:3,gruftwaechter:1},
-  {ghul:5,golem:3,irrlicht:3,orkbogen:3,troll:3,magier:3,kultist:4,soeldner:3,geist:3,blutritter:1},
-  {ghul:5,golem:4,irrlicht:3,orkbogen:4,troll:4,magier:4,kultist:4,soeldner:3,geist:3,fledermaus:4,knochenfuerst:1,haeuptling:1}
+  {ghul:5,golem:3,irrlicht:3,orkbogen:3,troll:3,magier:3,kultist:4,soeldner:3,geist:3,blutritter:1,nachtmahr:1},
+  {ghul:5,golem:4,irrlicht:3,orkbogen:4,troll:4,magier:4,kultist:4,soeldner:3,geist:3,fledermaus:4,knochenfuerst:1,haeuptling:1,aschekoenig:1,nachtmahr:1}
 ];
 
 function bfs(map,N,sx,sy,blockDoors){
@@ -826,6 +833,8 @@ ART.orkbogen=tintArt(g=>ART.ork(g),'rgba(40,70,30,.4)',g=>{g.strokeStyle='#8a5a2
 ART.trollkoenig=tintArt(g=>ART.troll(g),'rgba(60,80,170,.4)',g=>{R(g,20,2,24,6,'#caa24a');g.fillStyle='#caa24a';for(let i=0;i<4;i++){g.beginPath();g.moveTo(20+i*7,2);g.lineTo(23+i*7,-4);g.lineTo(26+i*7,2);g.fill();}R(g,30,4,4,3,'#d02030');});
 ART.gruftwaechter=tintArt(g=>ART.skelett(g),'rgba(60,70,120,.5)',g=>{R(g,22,3,20,6,'#6a7488');R(g,22,3,20,2,'#9aa6bc');R(g,4,24,14,22,'#4a5470');R(g,6,26,10,18,'#6a7488');R(g,9,31,4,8,'#c060ff');});
 ART.blutritter=tintArt(g=>(ART.soeldner||ART.ork)(g),'rgba(150,20,30,.5)',g=>{R(g,30,0,4,10,'#d01830');R(g,14,34,8,16,'#5a0a14');R(g,42,34,8,16,'#5a0a14');});
+ART.aschekoenig=tintArt(g=>ART.golem(g),'rgba(90,80,75,.55)',g=>{R(g,20,4,24,6,'#8a8078');g.fillStyle='#8a8078';for(let i=0;i<4;i++){g.beginPath();g.moveTo(20+i*7,4);g.lineTo(23+i*7,-3);g.lineTo(26+i*7,4);g.fill();}R(g,24,14,5,4,'#ff5020');R(g,35,14,5,4,'#ff5020');});
+ART.nachtmahr=tintArt(g=>ART.geist(g),'rgba(70,20,110,.7)',g=>{R(g,25,20,5,5,'#ff2060');R(g,35,20,5,5,'#ff2060');});
 ART.fledermaus=g=>{g.fillStyle='#2a2030';g.beginPath();g.moveTo(32,26);g.lineTo(6,14);g.lineTo(12,30);g.lineTo(20,28);g.lineTo(24,38);g.lineTo(32,32);g.lineTo(40,38);g.lineTo(44,28);g.lineTo(52,30);g.lineTo(58,14);g.fill();
   E(g,32,32,6,9,'#3a2c44');R(g,29,27,2,3,'#ff3030');R(g,34,27,2,3,'#ff3030');R(g,29,36,2,4,'#eee');R(g,34,36,2,4,'#eee');};
 ART.irrlicht=g=>{const gr=g.createRadialGradient(32,34,2,32,34,24);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.35,'rgba(150,230,255,.9)');gr.addColorStop(1,'rgba(60,120,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);
@@ -1435,9 +1444,14 @@ function giveXp(total,killer){
 function hurtMonster(m,dmg,h,label){
   if(m.dead)return;
   if(h&&h.al&&h.al.m===0)dmg=Math.max(1,Math.round(dmg*1.1));
+  if(m.shield>0)dmg=Math.max(1,Math.round(dmg*.2));
   m.hp-=dmg;m.flash=170;m.aggro=true;m.neutral=false;
   G.floaters.push({x:m.x,y:m.y,txt:String(dmg),t:0,col:'#ffd860'});
-  if(m.hp<=0){
+  if(m.hp<=0&&m.T.revive&&!m.revived){
+    m.revived=true;m.hp=Math.round(m.maxHp*m.T.revive);m.freeze=1600;m.shield=0;m.poison=0;
+    say((m.nm||m.T.name)+' ist nicht tot! Mit einem Schrei erhebt sich der Gegner erneut.','bad');G.shake=500;G.flash=1;SFX.bolt();
+    G.fx.push({x:m.x,y:m.y,t:0,ttl:700,img:FX.blut,scale:1.4});
+  }else if(m.hp<=0){
     m.dead=true;G.kills++;SFX.kill();say((m.nm||m.T.name)+' ist besiegt!','good');
     {const dr={ratte:'haut',spinne:'haut',goblin:'haut',schuetze:'haut',troll:'haut',ork:'erz',skelett:'erz',geist:'kristall',magier:'kristall',zendrak:'kristall',raeuber:'haut',soeldner:'erz',kultist:'kristall',fledermaus:'haut',ghul:'kristall',golem:'erz',irrlicht:'kristall',orkbogen:'haut'}[m.t];
      const gd=rnd(1,3+Math.floor(m.T.xp/3))+(m.T.human?rnd(4,12)*LVX():0);G.gold+=gd;
@@ -1479,7 +1493,30 @@ function summonAround(m,t,n){
 function bossPhase(m){
   const T=m.T;
   if(T.summon&&!m.sumDone&&m.hp<=m.maxHp*T.summon.at){m.sumDone=true;summonAround(m,T.summon.t,T.summon.n);say((m.nm||T.name)+' ruft Verstärkung!','bad');SFX.bolt();G.shake=250;}
+  if(T.shield&&!m.shDone&&m.hp<=m.maxHp*T.shield.at){m.shDone=true;m.shield=T.shield.ms;say((m.nm||T.name)+' hüllt sich in einen Schutzschild! Eure Treffer wirken kaum.','bad');SFX.bolt();G.shake=200;G.fx.push({x:m.x,y:m.y,t:0,ttl:600,img:FX.heal,scale:1.3});}
   if(T.enrage&&!m.rage&&m.hp<=m.maxHp*T.enrage){m.rage=true;say((m.nm||T.name)+' gerät in Blutrausch!','bad');SFX.hurt();G.shake=300;}
+}
+function doSlam(m){
+  const d=Math.abs(m.tx-P.tx)+Math.abs(m.ty-P.ty);m.lunge=320;G.shake=480;SFX.bolt();
+  if(d<=1){
+    say((m.nm||m.T.name)+' lässt den Boden beben!','bad');
+    const n=alive().length>=3?3:2;
+    for(let i=0;i<n;i++)hurtHero(Math.round(rnd(m.T.dmg[0],m.T.dmg[1])*.9*dm().dmg*(m.rage?1.3:1)),'Der Erdstoß');
+  }else say('Ihr weicht dem Schlag aus!','good');
+}
+function blinkBoss(m){
+  const L=G.L,c=[];
+  for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){
+    const a=Math.abs(dx)+Math.abs(dy);if(a<2||a>3)continue;
+    const x=P.tx+dx,y=P.ty+dy;if(tileAt(x,y)!==0||occupied(x,y,null))continue;
+    if(L.trader&&L.trader.x===x&&L.trader.y===y)continue;c.push([x,y]);
+  }
+  if(!c.length)return;
+  const p=c[rnd(0,c.length-1)];
+  G.fx.push({x:m.x,y:m.y,t:0,ttl:400,img:FX.dark,scale:1.2});
+  m.tx=p[0];m.ty=p[1];m.fx=p[0];m.fy=p[1];m.x=p[0]+.5;m.y=p[1]+.5;m.mv=false;m.cd=Math.max(m.cd,500);
+  G.fx.push({x:m.x,y:m.y,t:0,ttl:400,img:FX.dark,scale:1.2});
+  say((m.nm||m.T.name)+' erscheint hinter euch!','bad');G.shake=200;SFX.bolt();
 }
 function levelUp(h){
   h.level++;h.bHp+=6;h.bMana+=2;h.pts+=3;h.sps+=1;recompute(h);h.hp=Math.min(h.maxHp,h.hp+15);h.mana=Math.min(h.maxMana,h.mana+8);
@@ -1740,6 +1777,7 @@ function updateMonsters(dt){
     m.flash=Math.max(0,m.flash-dt);m.lunge=Math.max(0,m.lunge-dt);
     if(m.poison>0){m.poison-=dt;m.pTick-=dt;if(m.pTick<=0){m.pTick+=800;hurtMonster(m,rnd(2,4),null);if(m.dead)continue;}}
     if(m.weak>0)m.weak-=dt;if(m.blind>0)m.blind-=dt;
+    if(m.shield>0){m.shield-=dt;if(m.shield<=0)say((m.nm||m.T.name)+' verliert den Schutz. Jetzt zuschlagen!','good');}
     if(m.T.drain&&m.rage&&m.aggro){m.drainT=(m.drainT==null?6000:m.drainT)-dt;
       if(m.drainT<=0){m.drainT=9000;say((m.nm||m.T.name)+' saugt Lebenskraft aus eurer Gruppe!','bad');hurtHero(rnd(8,12),'Blutentzug');hurtHero(rnd(8,12),'Blutentzug');m.hp=Math.min(m.maxHp,m.hp+30);G.fx.push({x:m.x,y:m.y,t:0,ttl:500,img:FX.heal,scale:1.1});}}
     if(m.mv){
@@ -1754,6 +1792,7 @@ function updateMonsters(dt){
     if(m.blind>0)m.aggro=false;
     if(!m.aggro&&!(m.blind>0)&&pd>=0&&pd<=m.T.sight)m.aggro=true;
     if(m.aggro&&(pd<0||pd>m.T.sight+8))m.aggro=false;
+    if(m.aggro&&m.T.mini&&!m.seen){m.seen=true;say(m.T.intro||((m.nm||m.T.name)+' stellt sich euch entgegen!'),'bad');G.shake=350;SFX.bolt();}
     if(!m.aggro){
       m.wait-=dt;
       if(m.wait<=0){m.wait=1800+Math.random()*3500;const k=rnd(0,3),nx=m.tx+DX[k],ny=m.ty+DY[k];
@@ -1761,6 +1800,12 @@ function updateMonsters(dt){
       continue;
     }
     const d=Math.abs(m.tx-P.tx)+Math.abs(m.ty-P.ty);
+    if(m.T.slam){
+      if(m.wind>0){m.wind-=dt;if(m.wind<=0)doSlam(m);continue;}
+      m.slamT=(m.slamT==null?m.T.slam.every*.5:m.slamT)-dt;
+      if(m.slamT<=0&&d<=2){m.wind=1300;m.slamT=m.T.slam.every*(m.rage?.7:1);say((m.nm||m.T.name)+' holt zum Schlag aus! Tretet zurück!','warn');G.shake=140;SFX.bolt();continue;}
+    }
+    if(m.T.blink){m.blinkT=(m.blinkT==null?m.T.blink:m.blinkT)-dt;if(m.blinkT<=0&&d>=3){m.blinkT=m.T.blink*(m.rage?.7:1);blinkBoss(m);continue;}}
     if(d===1){if(m.cd<=0)monsterAttack(m);continue;}
     if(m.T.ranged&&m.cd<=0&&clearLine(m)){
       m.cd=m.T.atk*(m.rage?.6:1);m.lunge=250;
@@ -1918,6 +1963,15 @@ function render(ts){
     vctx.textAlign='left';vctx.font='10px sans-serif';vctx.fillStyle='rgba(0,0,0,.6)';vctx.fillRect(4,4,112,18);
     vctx.fillStyle='#ecdcb8';vctx.fillText((tg.nm||tg.T.name)+(tg.neutral?' · friedlich':''),8,14);vctx.fillStyle='#000';vctx.fillRect(8,16,104,3);vctx.fillStyle='#c42a2a';vctx.fillRect(8,16,104*Math.max(0,tg.hp/tg.maxHp),3);
   }
+  {let bm=null,bd=99;for(const m of G.L.monsters){if(!m.dead&&m.aggro&&m.T.mini){const dd=Math.abs(m.tx-P.tx)+Math.abs(m.ty-P.ty);if(dd<bd){bd=dd;bm=m;}}}
+   if(bm&&bd<=12){
+    const st=bm.wind>0?' · SCHLAG!':bm.shield>0?' · geschützt':bm.rage?' · rasend':'';
+    vctx.textAlign='center';vctx.font='bold 10px sans-serif';vctx.fillStyle='#000';vctx.fillText((bm.nm||bm.T.name)+st,161,151);
+    vctx.fillStyle=bm.wind>0?'#ff6050':bm.shield>0?'#9ac4ff':'#ecdcb8';vctx.fillText((bm.nm||bm.T.name)+st,160,150);
+    vctx.fillStyle='#000';vctx.fillRect(59,153,202,7);vctx.fillStyle=bm.shield>0?'#5a8ad8':bm.rage?'#ff4020':'#b02828';vctx.fillRect(60,154,200*Math.max(0,bm.hp/bm.maxHp),5);
+    vctx.fillStyle='#caa24a';vctx.fillRect(59,153,202,1);vctx.fillRect(59,159,202,1);
+    vctx.textAlign='left';
+   }}
   const hintT=canShop()?'mit dem Händler handeln':canRecruit()?(G.L.recruits?'den Wartenden ansprechen':'den Gefangenen ansprechen'):(canTalk()?'mit '+canTalk().nm+' reden':null);
   if(hintT){vctx.textAlign='center';vctx.font='bold 11px sans-serif';const tx=(PAD.had?'LT':'F / T')+': '+hintT;
     const w=vctx.measureText(tx).width+16;vctx.fillStyle='rgba(0,0,0,.65)';vctx.fillRect(160-w/2,176,w,16);vctx.fillStyle='#e0b858';vctx.fillText(tx,160,188);}
@@ -2221,7 +2275,10 @@ function optionsScreen(paused){
   }
 }
 // ---------- Inventar und Handel ----------
-const INV={tab:'ausruestung',hero:0,atTrader:false,vendor:null,mode:'inv',slot:0,talk:null};
+const CATN={alle:'Alle',essen:'Lebensmittel',trank:'Tränke und Medizin',waffe:'Waffen',ruest:'Rüstung',schmuck:'Schmuck',rollen:'Zauberrollen',markiert:'Markiert'};
+const PCAT={apfel:'essen',fleisch:'essen',wasser:'essen',heal:'trank',mana:'trank',torch:'trank',verband:'trank',gegengift:'trank'};
+const catOf=it=>{const sl=BASES[it.b].slot;return sl==='waffe'?'waffe':sl==='schmuck'?'schmuck':'ruest';};
+const INV={cat:{kaufen:'alle',verkaufen:'alle'},tab:'ausruestung',hero:0,atTrader:false,vendor:null,mode:'inv',slot:0,talk:null};
 const scrWrap=scr.querySelector('.scr');
 const TABS={auftraege:'Aufträge',kaufen:'Kaufen',verkaufen:'Verkaufen',schmieden:'Schmieden',ausruestung:'Ausrüstung',charakter:'Charakter',zauberbuch:'Zauberbuch',gruppe:'Gruppe'};
 const tabsList=()=>{if(INV.mode==='talk'||INV.mode==='recruit')return[];const t=[];if(INV.vendor){t.push('kaufen','verkaufen');if(INV.vendor.quests)t.push('auftraege');if(INV.vendor.smith)t.push('schmieden');}t.push('ausruestung','charakter','zauberbuch','gruppe');return t;};
@@ -2267,7 +2324,7 @@ function itemRow(it,right,opts){
 function equipItem(H,idx){
   const it=G.bag[idx],B=BASES[it.b];
   if(!B.cls.includes(H.k)){SFX.locked();imsg(H.name+' ('+KLASSEN[H.k]+') kann '+iName(it)+' nicht tragen. Geeignet: '+B.cls.map(k=>KLASSEN[k]).join(', ')+'.','bad');return;}
-  const old=H.eq[B.slot];G.bag.splice(idx,1);if(old)G.bag.push(old);H.eq[B.slot]=it;recompute(H);SFX.pickup();
+  delete it.sv;const old=H.eq[B.slot];G.bag.splice(idx,1);if(old)G.bag.push(old);H.eq[B.slot]=it;recompute(H);SFX.pickup();
   renderInv(true);imsg(H.name+' legt '+iName(it)+' an.','good');uiDirty=true;
 }
 function unequip(H,slot){
@@ -2320,6 +2377,22 @@ function spellAct(H,id){
   else H.sps-=S.pt;
   H.known.push(id);SFX.level();renderInv(true);imsg(H.name+' lernt '+S.n+'.','good');uiDirty=true;
 }
+function toggleMark(it){it.sv=!it.sv;if(!it.sv)delete it.sv;SFX.pickup();renderInv(true);}
+function sellMarked(){
+  const sold=G.bag.filter(x=>x.sv);if(!sold.length){imsg('Nichts zum Verkauf markiert.','bad');return;}
+  let sum=0;for(const it of sold){sum+=spr(it);if(INV.vendor.mon)(INV.vendor.mon.stash=INV.vendor.mon.stash||[]).push(it);}
+  G.bag=G.bag.filter(x=>!x.sv);G.gold+=sum;SFX.pickup();renderInv(false);imsg(sold.length+' markierte Gegenstände verkauft für '+sum+' Gold.','good');uiDirty=true;
+}
+function chipRow(tab,cats){
+  const row=mk('div','chips');
+  for(const c of cats){const b=mk('button','nav chip'+(INV.cat[tab]===c?' on':''),CATN[c]);b.type='button';b.addEventListener('click',()=>{INV.cat[tab]=c;renderInv(false);});row.append(b);}
+  return row;
+}
+function bagRow(it,right,opts){
+  const w=mk('div','mrow');w.append(itemRow(it,right,opts));
+  const b=mk('button','nav mkb'+(it.sv?' on':''),it.sv?'☑ Verkaufen':'☐ Verkaufen');b.type='button';b.title='Für den Händler markieren';
+  b.addEventListener('click',()=>toggleMark(it));w.append(b);return w;
+}
 function sellItem(i){
   const it=G.bag[i];if(!it)return;const p=spr(it);G.gold+=p;G.bag.splice(i,1);if(INV.vendor.mon)(INV.vendor.mon.stash=INV.vendor.mon.stash||[]).push(it);SFX.pickup();renderInv(true);imsg(iName(it)+' verkauft für '+p+' Gold.','good');uiDirty=true;
 }
@@ -2363,7 +2436,7 @@ function renderInv(keep){
     const r=mk('div','icol');r.append(mk('h3',null,'Rucksack ('+G.bag.length+'/'+BAGMAX+')'));
     const list=mk('div','ilist');
     if(!G.bag.length)list.append(mk('div','dim pad','Der Rucksack ist leer. Beute findet ihr in Truhen, bei Gegnern und beim Händler.'));
-    G.bag.forEach((it,i)=>{const ok=BASES[it.b].cls.includes(H.k);list.append(itemRow(it,ok?'anlegen':'nicht tragbar',{dim:!ok,bad:!ok,click:()=>equipItem(H,i)}));});
+    G.bag.forEach((it,i)=>{const ok=BASES[it.b].cls.includes(H.k);list.append(bagRow(it,ok?'anlegen':'nicht tragbar',{dim:!ok,bad:!ok,click:()=>equipItem(H,i)}));});
     r.append(list);body.append(l,r);
   }else if(INV.tab==='charakter'){
     const r=mk('div','icol full');r.append(mk('h3',null,H.name+' · '+KLASSEN[H.k]+' · Stufe '+H.level+(H.level>=MAXLV?' (Maximum)':'')));
@@ -2419,22 +2492,29 @@ function renderInv(keep){
     if(!(G.L.quests||[]).length)list.append(mk('p','story','Borin hat keine Aufträge.'));
     r.append(list);body.append(r);
   }else if(INV.tab==='kaufen'){
-    const r=mk('div','icol full');r.append(mk('h3',null,'Waren'));const list=mk('div','ilist');
+    const r=mk('div','icol full');r.append(mk('h3',null,'Waren'));r.append(chipRow('kaufen',['alle','essen','trank','waffe','ruest','schmuck','rollen']));const kc=INV.cat.kaufen,list=mk('div','ilist');
     for(const [kind,nm,p,info] of (INV.vendor.potions?[['heal','Heiltrank',30,'Heilt 40 Leben und entgiftet.'],['mana','Manatrank',35,'Gibt 25 Mana zurück.'],['torch','Fackel',25,'Leuchtet 2:30 Minuten in dunklen Bereichen.'],['apfel','Apfel',6,'Gibt 10 Leben zurück.'],['fleisch','Pökelfleisch',14,'Gibt 30 Leben zurück. Immer sicher.'],['wasser','Wasserflasche',4,'Gibt 6 Leben zurück und verdünnt Gift.'],['verband','Verband',15,'Versorgt Wunden und Entzündungen.'],['gegengift','Gegengift',45,'Heilt Gifte und den Wundstarrkrampf.']]:[])){
+      if(kc!=='alle'&&PCAT[kind]!==kc)continue;
       const b=mk('button','nav irow'+(G.gold<p?' dim':''));b.type='button';b.append(mk('span','in',nm),mk('span','is',info),mk('span','ir gold',p+' Gold'));
       b.addEventListener('click',()=>buyPotion(kind));b.addEventListener('focus',()=>detail(null,info));b.addEventListener('mouseenter',()=>detail(null,info));list.append(b);
     }
     (INV.vendor.scrolls||[]).forEach((id,i)=>{
+      if(kc!=='alle'&&kc!=='rollen')return;
       const S=SPELLS[id],p=Math.round(S.price*INV.vendor.buy),b=mk('button','nav irow'+(G.gold<p?' dim':''));b.type='button';
       b.append(mk('span','in','Zauberrolle: '+S.n),mk('span','is',S.cls.map(k=>KLASSEN[k]).join(', ')+' · lehrt sofort'),mk('span','ir gold',p+' Gold'));
       const inf=S.t+' · Mana '+S.c+' · ab Stufe '+S.lv;b.addEventListener('click',()=>buyScroll(i));b.addEventListener('focus',()=>detail(null,inf));b.addEventListener('mouseenter',()=>detail(null,inf));list.append(b);
     });
-    INV.vendor.shop.forEach((it,i)=>{const p=bp(it);list.append(itemRow(it,p+' Gold',{dim:G.gold<p,click:()=>buyItem(i)}));});
+    INV.vendor.shop.forEach((it,i)=>{if(kc!=='alle'&&catOf(it)!==kc)return;const p=bp(it);list.append(itemRow(it,p+' Gold',{dim:G.gold<p,click:()=>buyItem(i)}));});
+    if(!list.children.length)list.append(mk('div','dim pad','In dieser Kategorie hat der Händler nichts.'));
     r.append(list);body.append(r);
   }else if(INV.tab==='verkaufen'){
-    const r=mk('div','icol full');r.append(mk('h3',null,'Euer Rucksack ('+G.bag.length+'/'+BAGMAX+') · angelegte Ausrüstung bitte zuerst ablegen'));const list=mk('div','ilist');
-    if(!G.bag.length)list.append(mk('div','dim pad','Nichts zu verkaufen.'));
-    G.bag.forEach((it,i)=>list.append(itemRow(it,spr(it)+' Gold',{click:()=>sellItem(i)})));
+    const nm=G.bag.filter(x=>x.sv).length,sc=INV.cat.verkaufen;
+    const r=mk('div','icol full');r.append(mk('h3',null,'Euer Rucksack ('+G.bag.length+'/'+BAGMAX+') · angelegte Ausrüstung bitte zuerst ablegen'));
+    r.append(chipRow('verkaufen',['alle','markiert','waffe','ruest','schmuck']));
+    const list=mk('div','ilist');
+    if(sc==='markiert'&&nm){const tot=G.bag.filter(x=>x.sv).reduce((a,x)=>a+spr(x),0);const ba=mk('button','nav irow');ba.type='button';ba.append(mk('span','in','Alle markierten verkaufen ('+nm+')'),mk('span','is','Markiert wird im Reiter Ausrüstung.'),mk('span','ir gold',tot+' Gold'));ba.addEventListener('click',sellMarked);list.append(ba);}
+    G.bag.forEach((it,i)=>{if(sc==='markiert'?!it.sv:(sc!=='alle'&&catOf(it)!==sc))return;list.append(bagRow(it,spr(it)+' Gold',{click:()=>sellItem(i)}));});
+    if(!list.children.length)list.append(mk('div','dim pad',!G.bag.length?'Nichts zu verkaufen.':sc==='markiert'?'Nichts markiert. Im Reiter Ausrüstung markiert ihr Gegenstände mit „Verkaufen“.':'In dieser Kategorie liegt nichts im Rucksack.'));
     r.append(list);body.append(r);
   }else{
     const r=mk('div','icol full');r.append(mk('h3',null,'Verbessern bis +3 · Metall braucht Eisenerz, Leder Tierhaut, Stoff und Holz Magiekristall'));const list=mk('div','ilist');
@@ -2524,7 +2604,8 @@ function doScare(m){
 // ---------- Gefangene Gefährten ----------
 const facingRec=()=>{const L=G.L;return L?recList(L).find(r=>!r.joined&&P.tx+DX[P.f]===r.x&&P.ty+DY[P.f]===r.y):null;};
 function canRecruit(){return !!(G.state==='play'&&facingRec());}
-function canJoin(def){const l=G.leadAl||{o:1,m:1};return Math.abs(def.al[1]-l.m)<2;}
+function canJoin(def){return true;}
+function clashes(def){const l=G.leadAl||{o:1,m:1};return Math.abs(def.al[1]-l.m)>=2;}
 function openRecruit(R){if(G.state!=='play')return;R=R||facingRec();if(!R)return;G.curRec=R;G.state='inv';INV.mode='recruit';INV.vendor=null;INV.atTrader=false;SFX.pickup();renderRecruit(false);}
 const recruitLevel=()=>Math.max(1,Math.round(G.heroes.reduce((a,h)=>a+h.level,0)/G.heroes.length)-1);
 function renderRecruit(keep){
@@ -2536,7 +2617,7 @@ function renderRecruit(keep){
   {const pc=mk('canvas','portrait');pc.style.cssText='display:block;margin:8px auto;width:96px;height:96px';drawPortrait(pc,CLASSPI[def.k],def.sex);scrBody.append(pc);}
   scrBody.append(mk('p','story talk',def.story));
   scrBody.append(mk('p','story talk','Gesinnung: '+alName(al)+'. '+alFx(al)));
-  scrBody.append(mk('p','story talk',R.free?(ok?'„Ich habe auf jemanden wie euch gewartet. Nehmt mich mit.“':'„Mit eurer Gesinnung ziehe ich nicht los. Wir sind uns in Sachen Gut und Böse zu fern.“'):(ok?'„Holt mich hier raus, und ich kämpfe an eurer Seite. Etwas Gold für die Bestechung der Wächter, mehr verlange ich nicht.“':'„Euch folge ich nicht. Eure Gesinnung ist mit meiner nicht vereinbar.“')));
+  scrBody.append(mk('p','story talk',R.free?(!clashes(def)?'„Ich habe auf jemanden wie euch gewartet. Nehmt mich mit.“':'„Eure Gesinnung ist nicht die meine. Aber allein kommt hier keiner raus. Ich gehe mit, doch ich vergesse nichts.“'):(ok?'„Holt mich hier raus, und ich kämpfe an eurer Seite. Etwas Gold für die Bestechung der Wächter, mehr verlange ich nicht.“':'„Euch folge ich nicht. Eure Gesinnung ist mit meiner nicht vereinbar.“')));
   const list=mk('div','ilist');
   const opt=(label,info,right,fn,dim)=>{const b=mk('button','nav irow'+(dim?' dim':''));b.type='button';b.append(mk('span','in',label),mk('span','is',info),mk('span','ir gold',right||''));
     b.addEventListener('click',fn);b.addEventListener('focus',()=>detail(null,info));b.addEventListener('mouseenter',()=>detail(null,info));list.append(b);};
