@@ -192,8 +192,8 @@ table.sc{margin:8px auto;border-collapse:collapse;font-size:13px}table.sc td,tab
 .hudimg #view{width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
 .hudimg #lvban{position:absolute;left:330px;top:6px;width:280px;height:70px;min-width:0;padding:0;background:none;clip-path:none;filter:none;border:0;transform:none;z-index:4;display:block;pointer-events:none}
 .hudimg #lvban::before{display:none}
-.hudimg .bn1{position:absolute;left:0;right:0;top:14px;text-align:center;font-size:25px;color:#f4deA4;text-shadow:0 2px 0 #1a1008,0 0 6px rgba(0,0,0,.6)}
-.hudimg .bn2{position:absolute;left:0;right:0;top:78px;text-align:center;font-size:10px;color:#d8c8a0;text-shadow:0 1px 3px #000}
+.hudimg .bn1{position:absolute;left:0;right:0;top:6px;text-align:center;font-size:21px;line-height:30px;color:#f4deA4;text-shadow:0 2px 0 #1a1008,0 0 6px rgba(0,0,0,.6)}
+.hudimg .bn2{display:none;position:absolute;left:0;right:0;top:78px;text-align:center;font-size:10px;color:#d8c8a0;text-shadow:0 1px 3px #000}
 .hudimg .scroll{position:absolute;left:142px;top:624px;width:644px;height:98px;background:none;border:0;box-shadow:none;padding:1px 6px}
 .hudimg .scroll::before,.hudimg .scroll::after{display:none}
 .hudimg #log{height:100%;font-size:18px;line-height:1.22}
@@ -276,13 +276,100 @@ table.sc{margin:8px auto;border-collapse:collapse;font-size:13px}table.sc td,tab
 .hudimg #inv{top:512px;gap:0 8px;font-size:14px;width:352px}
 .hudimg #inv .vi,.hudimg #inv button{font-size:13.5px;line-height:21px;padding:0 1px;white-space:nowrap}
 .hudimg #inv button kbd{width:17px;height:17px;font-size:10.5px;margin-right:3px}
+
+/* ---------- Handy-Ansicht ---------- */
+html.mobv,html.mobv body{overscroll-behavior:none}
+.mob{max-width:none!important;margin:0!important;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.mob .frame{padding:4px;border:0;border-radius:0;box-shadow:none;background:#14100c}
+.mob .topbar{margin:0 0 4px;min-height:0;gap:4px}
+.mob .brand,.mob #buffs{display:none}
+.mob .tbtns{width:100%;gap:4px}
+.mob .tbtns button{flex:1;min-height:38px;padding:0 4px;font-size:14px}
+.mob .tbtns button kbd{display:none}
+.mob .cols{display:flex;flex-direction:column;gap:4px}
+.mob .left,.mob .right{gap:4px}
+.mob .viewwrap{padding:0;background:none}
+.mob .viewwrap::before,.mob #lvban{display:none}
+.mob .vinner{border-radius:4px;border-width:2px;box-shadow:0 0 0 1px #7a6038}
+.mob .vinner::after{display:none}
+.mob .scroll{padding:2px 6px;background:#0c0906;box-shadow:inset 0 0 0 1px #5e4b33;border-width:1px}
+.mob .scroll::before,.mob .scroll::after{display:none}
+.mob #log{height:46px;font-size:12.5px}
+.mob .heroes{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+.mob .hero{padding:3px 3px 4px;background:linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,.4)),#241c14}
+.mob .hn{margin:0 0 2px;padding:0 1px 1px}
+.mob .hn .n{font-size:10px;letter-spacing:.02em}
+.mob .hn .lv,.mob .hexb,.mob .wbar .mpt,.mob .cdline.xp{display:none}
+.mob .hrow{gap:3px}
+.mob .portrait{width:40px;height:40px;box-shadow:0 0 0 1px #8a7048}
+.mob .vbar{width:6px}
+.mob .wbar{height:15px;margin-top:3px;font-size:11px;padding:0 3px;justify-content:center}
+.mob .cdline{height:4px;margin-top:2px}
+.mob .hero .dn{right:3px;top:15px;font-size:13px}
+.mob .hero .ill{right:2px;bottom:26px;font-size:8px;padding:0 3px}
+.mob .panel{border-width:1px;box-shadow:inset 0 0 0 1px #5e4b33;background:#1c150f;padding:3px}
+.mob .panel .ph{display:none}
+.mob .spells{gap:3px}
+.mob .spell{padding:2px 2px 3px;min-height:46px;justify-content:center}
+.mob .spell .k{display:none}
+.mob .spell .sn{font-size:10.5px;margin-top:0}
+.mob .spell .sc{font-size:10.5px}
+.mob .panel.leather{background:#241a10}
+.mob #inv{font-size:12px;gap:3px 8px}
+.mob #inv button{padding:4px 7px;font-size:12px;min-height:30px}
+.mob #inv button kbd{display:none}
+.mob .row2{display:block}
+.mob .mapbox{display:none}
+.mob .pad{gap:4px}
+.mob .pad button{height:clamp(44px,7.4vh,62px);font-size:24px}
+.mob .pad .atk{font-size:13px}
+.mob .pad .sm{font-size:13px}
+.mob #screen{position:fixed;inset:0;z-index:60;padding:10px;background:radial-gradient(ellipse at 50% 35%,rgba(60,20,16,.97),rgba(8,5,4,.99) 80%)}
+.mob .scr{max-width:none}
+.mob .scr h1{font-size:1.15rem}
+.mob .scr .story{font-size:14px}
+.mob .mbtn{max-width:none;padding:12px;font-size:14px}
+.mob .scr button,.mob .ilist button,.mob .tabb{min-height:38px}
+.mob .ibody{grid-template-columns:1fr}
+.mob #tuthint{left:6px;right:6px;bottom:6px;font-size:13px;padding:8px 32px 8px 10px}
+.mob .irow{grid-template-columns:minmax(0,1fr) auto}.mob .irow .is{display:none}
+.mob .mrow .irow{width:auto}
+.mob .mkb{font-size:11px;padding:2px 5px;min-height:34px}
+.mob.mobl .frame{padding:3px 4px}
+.mob.mobl .topbar{margin-bottom:3px}
+.mob.mobl .tbtns{width:auto;margin-left:auto}
+.mob.mobl .tbtns button{flex:none;min-height:30px;padding:0 12px;font-size:13px}
+.mob.mobl .cols{display:grid;grid-template-columns:172px minmax(0,1fr) 214px;grid-template-rows:auto auto minmax(0,1fr);gap:4px;align-items:start}
+.mob.mobl .right,.mob.mobl .row2{display:contents}
+.mob.mobl .left{grid-column:2;grid-row:1/4;align-items:center}
+.mob.mobl .left .viewwrap{width:100%;display:flex;justify-content:center}
+.mob.mobl .left .vinner{width:min(100%,calc((100vh - 112px)*1.6))}
+.mob.mobl #log{height:38px;font-size:11.5px}
+.mob.mobl .left .scroll{width:100%}
+.mob.mobl #heroes{grid-column:3;grid-row:1;grid-template-columns:1fr 1fr;gap:3px}
+.mob.mobl .panel:not(.leather){grid-column:3;grid-row:2}
+.mob.mobl .panel.leather{grid-column:3;grid-row:3;min-height:0;max-height:100%;overflow:auto}
+.mob.mobl .pad{grid-column:1;grid-row:1/4;align-self:end}
+.mob .ihead{flex-wrap:wrap;gap:4px}.mob .ires{flex-basis:100%;order:3;font-size:12px}
+.mob .spell .si{display:none}
+.mob .spell .sn{font-size:9.5px;letter-spacing:0;overflow-wrap:normal}
+.mob.mobl .cols{height:calc(100vh - 42px);height:calc(100dvh - 42px)}
+.mob.mobl .pad{align-self:stretch;height:100%;grid-template-rows:repeat(3,minmax(0,1fr))}
+.mob.mobl .pad button{height:auto}
+.mob.mobl .hn{display:none}
+html.mobv body{padding:0!important;margin:0!important}
+.mob.mobl .spell .sn{font-size:8.5px}
+.mob.mobl .left .vinner{width:min(100%,calc((100vh - 96px)*1.6))}
+.mob.mobl .hero .dn{top:4px}
+.mob.mobl .portrait{width:34px;height:34px}
+.mob.mobl .spell{min-height:36px}
 </style>
 <style>html,body{margin:0;min-height:100%;overflow-x:hidden}</style>
 </head>
 <body>
 <div id="stagebox"><div id="app">
  <div class="frame">
-  <div class="topbar"><span class="brand">Dreadspire</span><span id="buffs"></span><span class="tbtns"><button id="mapBtn" type="button">Karte <kbd>Tab</kbd></button><button id="invBtn" type="button">Inventar <kbd>I</kbd></button><button id="menuBtn" type="button">Menü <kbd>Esc</kbd></button></span></div>
+  <div class="topbar"><span class="brand">Dreadspire</span><span id="buffs"></span><span class="tbtns"><button id="campBtn" type="button">Lager <kbd>5</kbd></button><button id="mapBtn" type="button">Karte <kbd>Tab</kbd></button><button id="invBtn" type="button">Inventar <kbd>I</kbd></button><button id="menuBtn" type="button">Menü <kbd>Esc</kbd></button></span></div>
   <div class="cols">
    <div class="left">
     <div class="viewwrap">
@@ -341,6 +428,10 @@ table.sc{margin:8px auto;border-collapse:collapse;font-size:13px}table.sc td,tab
  <p class="story">Äpfel, Pökelfleisch und Wasser füllen Leben. Ihr findet sie in Kisten, kauft sie bei Borin, und von erlegten Tieren bleibt rohes Fleisch, das vergiften kann. Treffer können Wunden öffnen: Ein Verband heilt sie, sonst entzünden sie sich und enden nach einigen Minuten im Wundstarrkrampf, den nur ein Gegengift heilt. Gift von Gegnern, Fallen und verdorbenem Essen heilt das Gegengift ebenfalls. Krankheiten töten nicht von selbst, schwächen aber Leben und Tempo.</p>
  <h1 style="font-size:1.05rem;margin-top:14px">Bosse</h1>
  <p class="story">Die großen Gegner haben eine Lebensleiste am unteren Bildrand. Holt ein Boss zum Schlag aus („SCHLAG!“), tretet einen Schritt zurück: Dann geht der Erdstoß ins Leere. Ein Schutzschild (blaue Leiste) schluckt fast allen Schaden, wartet ihn ab. Der Knochenfürst und der Nachtmahr stehen nach dem ersten Tod noch einmal auf, Nachtmahr und Zendrak teleportieren sich hinter euch.</p>
+ <h1 style="font-size:1.05rem;margin-top:14px">Handy</h1>
+ <p class="story">Auf kleinen Bildschirmen schaltet das Spiel automatisch auf die Handy-Ansicht: große Tasten zum Drehen, Gehen und Angreifen, eine schmale Gruppenleiste (Antippen wählt den Helden), Zauber darunter und Vorräte zum Antippen. Inventar, Karte, Lager und Menü liegen in der Leiste oben. Im Menü unter Optionen stellt ihr die Ansicht auf Automatisch, Handy oder Computer. Quer gehalten sitzen die Tasten links und die Gruppe rechts.</p>
+ <h1 style="font-size:1.05rem;margin-top:14px">Lager</h1>
+ <p class="story">Mit der Taste 5 (oder dem Knopf „Lager“) schlagt ihr auf einem freien Nachbarfeld ein Lagerfeuer auf, solange keine Feinde in der Nähe sind. Am Feuer bratet ihr rohes Fleisch zu sicherem Fleisch. Rasten kostet einen Apfel oder ein Stück Fleisch und eine Wasserflasche, heilt etwa die Hälfte der Leben und füllt Mana, aber nachts droht manchmal ein Überfall. Pro Ebene gibt es ein Lager. Ein neues Feuer versetzt das alte.</p>
  <h1 style="font-size:1.05rem;margin-top:14px">Erfahrung, Zauber und Verhandeln</h1>
  <p class="story">Besiegte Gegner geben Erfahrung. Jede Stufe bringt 3 Attributpunkte (Stärke, Vitalität, Geist, Geschick) und 1 Zauberpunkt, bis Stufe 15. Neue Zauber lernt ihr im Zauberbuch (B) mit Zauberpunkten oder sofort mit Zauberrollen vom Händler. Dort legt ihr auch fest, welche drei Zauber auf Z, X und C liegen.</p>
  <p class="story">Räuber, Söldner, Kultisten und Dunkelmagier sind Menschen. Sprecht sie mit T oder F an: Ihr könnt sie bestechen, einschüchtern oder bei ihnen handeln. Wer friedlich ist, wird erst feindlich, wenn ihr ihn wirklich angreift. Friedliche Lösungen bringen ebenfalls Erfahrung.</p>
@@ -835,6 +926,11 @@ ART.gruftwaechter=tintArt(g=>ART.skelett(g),'rgba(60,70,120,.5)',g=>{R(g,22,3,20
 ART.blutritter=tintArt(g=>(ART.soeldner||ART.ork)(g),'rgba(150,20,30,.5)',g=>{R(g,30,0,4,10,'#d01830');R(g,14,34,8,16,'#5a0a14');R(g,42,34,8,16,'#5a0a14');});
 ART.aschekoenig=tintArt(g=>ART.golem(g),'rgba(90,80,75,.55)',g=>{R(g,20,4,24,6,'#8a8078');g.fillStyle='#8a8078';for(let i=0;i<4;i++){g.beginPath();g.moveTo(20+i*7,4);g.lineTo(23+i*7,-3);g.lineTo(26+i*7,4);g.fill();}R(g,24,14,5,4,'#ff5020');R(g,35,14,5,4,'#ff5020');});
 ART.nachtmahr=tintArt(g=>ART.geist(g),'rgba(70,20,110,.7)',g=>{R(g,25,20,5,5,'#ff2060');R(g,35,20,5,5,'#ff2060');});
+ART.lagerfeuer=g=>{R(g,14,54,36,5,'#4a3018');R(g,18,50,28,5,'#6a4624');R(g,22,46,20,4,'#3a2412');
+  for(const [x,y] of [[16,56],[26,58],[38,58],[46,56],[21,59],[43,60]])E(g,x,y,5,3,'#7a7670');
+  const gr=g.createRadialGradient(32,40,2,32,38,22);gr.addColorStop(0,'rgba(255,250,190,1)');gr.addColorStop(.35,'rgba(255,170,40,.95)');gr.addColorStop(1,'rgba(255,70,0,0)');g.fillStyle=gr;g.fillRect(6,12,52,48);
+  g.fillStyle='#ffd24a';g.beginPath();g.moveTo(32,18);g.lineTo(40,38);g.lineTo(36,50);g.lineTo(28,50);g.lineTo(24,38);g.fill();
+  g.fillStyle='#fff3b0';g.beginPath();g.moveTo(32,30);g.lineTo(36,42);g.lineTo(34,50);g.lineTo(30,50);g.lineTo(28,42);g.fill();};
 ART.fledermaus=g=>{g.fillStyle='#2a2030';g.beginPath();g.moveTo(32,26);g.lineTo(6,14);g.lineTo(12,30);g.lineTo(20,28);g.lineTo(24,38);g.lineTo(32,32);g.lineTo(40,38);g.lineTo(44,28);g.lineTo(52,30);g.lineTo(58,14);g.fill();
   E(g,32,32,6,9,'#3a2c44');R(g,29,27,2,3,'#ff3030');R(g,34,27,2,3,'#ff3030');R(g,29,36,2,4,'#eee');R(g,34,36,2,4,'#eee');};
 ART.irrlicht=g=>{const gr=g.createRadialGradient(32,34,2,32,34,24);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.35,'rgba(150,230,255,.9)');gr.addColorStop(1,'rgba(60,120,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);
@@ -1031,7 +1127,7 @@ function genScrolls(){return Object.keys(SPELLS).filter(id=>SPELLS[id].pt>0).sor
 let AC=null,master=null,sfxBus=null,musBus=null,muted=false,noiseBuf=null,delayIn=null;
 const OPT={master:.7,music:.5,sfx:.8};
 try{const o=JSON.parse(localStorage.getItem('bw_opts')||'null');if(o)Object.assign(OPT,o);}catch(e){}
-OPT.res=OPT.res||'auto';if(OPT.smooth===undefined)OPT.smooth=false;OPT.uimax=OPT.uimax||'auto';
+OPT.res=OPT.res||'auto';if(OPT.smooth===undefined)OPT.smooth=false;OPT.uimax=OPT.uimax||'auto';OPT.mob=OPT.mob||'auto';
 function saveOpts(){try{localStorage.setItem('bw_opts',JSON.stringify(OPT));}catch(e){}}
 function applyVol(){if(!master)return;master.gain.value=muted?0:OPT.master*.45;musBus.gain.value=OPT.music;sfxBus.gain.value=OPT.sfx;}
 function audioInit(){
@@ -1279,7 +1375,8 @@ const TUTX={
   secret:['Geheimwand','Manche Wände verbergen Kammern. Mit <kbd>F</kbd> tastet ihr eine Wand ab. Ein Dieb findet Geheimnisse leichter.'],
   food:['Proviant','Kisten enthalten Essen, Verbände und Gegengift. Essen füllt Leben: <kbd>R</kbd> Apfel, <kbd>U</kbd> Fleisch, <kbd>O</kbd> Wasser, wirkt auf den gewählten Helden. Rohes Fleisch von Tieren kann vergiften.'],
   wound:['Wunden','Treffer können Wunden öffnen. Unbehandelt entzünden sie sich und enden im Wundstarrkrampf. <kbd>J</kbd> legt einen Verband an, Heiltränke helfen ebenfalls. Gegen Starrkrampf hilft nur ein Gegengift (<kbd>L</kbd>).'],
-  meat:['Fleisch','Erlegte Tiere hinterlassen rohes Fleisch. Es heilt, kann aber krank machen. Pökelfleisch aus Kisten und vom Händler ist sicher.'],
+  meat:['Fleisch','Erlegte Tiere hinterlassen rohes Fleisch. Es heilt, kann aber krank machen. Pökelfleisch aus Kisten und vom Händler ist sicher. Am Lagerfeuer (Taste <kbd>5</kbd>) bratet ihr rohes Fleisch durch.'],
+  camp:['Lager','Am Lagerfeuer bratet ihr rohes Fleisch und rastet: Das kostet einen Apfel oder Fleisch und eine Wasserflasche, heilt etwa die Hälfte der Leben und füllt Mana. Nachts droht manchmal ein Überfall. Mit <kbd>F</kbd> vor dem Feuer oder <kbd>5</kbd> daneben öffnet ihr das Menü erneut.'],
   stairs:['Der Turm','Die Treppe führt in die erste Ebene des Turms. Dort speichert das Spiel bei jeder Treppe automatisch. Mit <kbd>Esc</kbd> öffnet ihr das Menü. Viel Erfolg!']
 };
 let tutCur=null,tutT=0;
@@ -1517,6 +1614,56 @@ function blinkBoss(m){
   m.tx=p[0];m.ty=p[1];m.fx=p[0];m.fy=p[1];m.x=p[0]+.5;m.y=p[1]+.5;m.mv=false;m.cd=Math.max(m.cd,500);
   G.fx.push({x:m.x,y:m.y,t:0,ttl:400,img:FX.dark,scale:1.2});
   say((m.nm||m.T.name)+' erscheint hinter euch!','bad');G.shake=200;SFX.bolt();
+}
+// ---------- Lager ----------
+function facingCamp(){const c=G.L&&G.L.camp;return !!(c&&G.state==='play'&&P.tx+DX[P.f]===c.x&&P.ty+DY[P.f]===c.y);}
+function campPlace(){
+  if(G.state!=='play')return;
+  const L=G.L,N=L.N;
+  if(L.camp&&Math.abs(L.camp.x-P.tx)+Math.abs(L.camp.y-P.ty)===1){openCamp();return;}
+  if(L.monsters.some(m=>!m.dead&&!m.neutral&&m.aggro&&(field[m.ty*N+m.tx]>=0&&field[m.ty*N+m.tx]<=9))){SFX.locked();say('Feinde sind in der Nähe. Hier schlagt ihr kein Lager auf.','bad');return;}
+  let fx=0,fy=0,found=false;
+  for(const k of [P.f,(P.f+1)%4,(P.f+3)%4,(P.f+2)%4]){
+    const x=P.tx+DX[k],y=P.ty+DY[k];
+    if(tileAt(x,y)!==0||occupied(x,y,null)||(L.trader&&L.trader.x===x&&L.trader.y===y)||L.items.some(it=>it.x===x&&it.y===y))continue;
+    fx=x;fy=y;found=true;break;
+  }
+  if(!found){SFX.locked();say('Für ein Lagerfeuer braucht ihr ein freies Feld neben euch.','warn');return;}
+  const moved=!!L.camp;L.camp={x:fx,y:fy};SFX.pickup();
+  say(moved?'Ihr zieht das Lager um und entfacht ein neues Feuer.':'Ihr schlagt ein Lager auf und entfacht ein Feuer.','good');
+  tut('camp');openCamp();
+}
+function openCamp(){
+  G.state='camp';
+  const f=G.food,warm=f.apfel+f.fleisch>0&&f.wasser>0;
+  const hs=alive().map(h=>h.name+' '+Math.ceil(h.hp)+'/'+h.maxHp).join(' · ');
+  showMenu('<h1 style="font-size:1.1rem">Lagerfeuer</h1><p class="story">Das Feuer knistert. Hier könnt ihr rohes Fleisch braten und rasten.</p><p class="story" style="font-size:12px">Gruppe: '+hs+'<br>Vorräte: Äpfel '+f.apfel+' · Pökelfleisch '+f.fleisch+' · rohes Fleisch '+f.roh+' · Wasser '+f.wasser+'</p>',[
+    {t:()=>'Fleisch braten ('+G.food.roh+' roh)',cb:campCook},
+    {t:()=>'Rasten (1 Apfel oder Fleisch, 1 Wasser)',cb:campRest},
+    {t:'Lager verlassen',cb:closeCamp}
+  ]);
+}
+function closeCamp(){if(G.state!=='camp')return;G.state='play';hideScreen();}
+function campCook(){
+  const f=G.food;
+  if(f.roh<=0){SFX.locked();say('Ihr habt kein rohes Fleisch. Erlegte Tiere wie Ratten hinterlassen manchmal welches.','warn');openCamp();return;}
+  const n=f.roh;f.fleisch+=n;f.roh=0;SFX.pickup();uiDirty=true;
+  say('Ihr bratet '+n+' Stück Fleisch durch. Gebraten ist es sicher und gibt 30 Leben zurück.','good');openCamp();
+}
+function campRest(){
+  const f=G.food;
+  if(f.apfel+f.fleisch<=0||f.wasser<=0){SFX.locked();say('Zum Rasten braucht ihr einen Apfel oder Fleisch und eine Wasserflasche.','warn');openCamp();return;}
+  if(f.apfel>0)f.apfel--;else f.fleisch--;f.wasser--;
+  for(const h of alive()){h.hp=Math.min(h.maxHp,h.hp+Math.round(h.maxHp*.55));h.mana=Math.min(h.maxMana,h.mana+Math.round(h.maxMana*.7));}
+  SFX.level();uiDirty=true;say('Ihr rastet am Feuer. Die Gruppe erholt sich.','good');
+  if(G.lv>=1&&Math.random()<.25){
+    const ids=Object.keys(SPAWNS[Math.min(LVX(),SPAWNS.length-1)]).filter(id=>{const T=MTYPEN[id];return T&&!T.mini&&!T.human&&!T.boss;});
+    if(ids.length){
+      const id=ids[rnd(0,ids.length-1)];summonAround({tx:P.tx,ty:P.ty},id,2);
+      say('Überfall in der Nacht! '+MTYPEN[id].name+' stürmt ins Lager.','bad');G.shake=400;SFX.bolt();closeCamp();return;
+    }
+  }
+  openCamp();
 }
 function levelUp(h){
   h.level++;h.bHp+=6;h.bMana+=2;h.pts+=3;h.sps+=1;recompute(h);h.hp=Math.min(h.maxHp,h.hp+15);h.mana=Math.min(h.maxMana,h.mana+8);
@@ -1912,6 +2059,7 @@ function render(ts){
   }
   // Sprites
   const list=[];
+  if(L.camp)list.push({x:L.camp.x+.5,y:L.camp.y+.5,spr:SPR.lagerfeuer,scale:.55,lift:0,a:1});
   for(const it of L.items)list.push({x:it.x+.5,y:it.y+.5,spr:SPR[it.t],scale:it.t==='blutstein'?.7:(it.t==='beute'||it.t==='kiste')?.45:.38,lift:0,a:1});
   for(let y=0;y<N;y++)for(let x=0;x<N;x++){const v=map[y*N+x];if(v===4)list.push({x:x+.5,y:y+.5,spr:SPR.stairsDown,scale:1,lift:0,a:1});else if(v===5)list.push({x:x+.5,y:y+.5,spr:SPR.stairsUp,scale:1,lift:0,a:1});}
   if(L.trader)list.push({x:L.trader.x+.5,y:L.trader.y+.5,spr:SPR.haendler,scale:.95,lift:0,a:1});
@@ -1972,7 +2120,7 @@ function render(ts){
     vctx.fillStyle='#caa24a';vctx.fillRect(59,153,202,1);vctx.fillRect(59,159,202,1);
     vctx.textAlign='left';
    }}
-  const hintT=canShop()?'mit dem Händler handeln':canRecruit()?(G.L.recruits?'den Wartenden ansprechen':'den Gefangenen ansprechen'):(canTalk()?'mit '+canTalk().nm+' reden':null);
+  const hintT=canShop()?'mit dem Händler handeln':facingCamp()?'am Lagerfeuer kochen und rasten':canRecruit()?(G.L.recruits?'den Wartenden ansprechen':'den Gefangenen ansprechen'):(canTalk()?'mit '+canTalk().nm+' reden':null);
   if(hintT){vctx.textAlign='center';vctx.font='bold 11px sans-serif';const tx=(PAD.had?'LT':'F / T')+': '+hintT;
     const w=vctx.measureText(tx).width+16;vctx.fillStyle='rgba(0,0,0,.65)';vctx.fillRect(160-w/2,176,w,16);vctx.fillStyle='#e0b858';vctx.fillText(tx,160,188);}
   // Kompass & Ebene
@@ -1996,7 +2144,7 @@ function drawMini(){
     mctx.fillStyle=(v===1||v===8)?'#4a341e':v===7?'#4f86c8':v===2?'#a8702a':v===3?'#a02020':v===4?'#2f6fc0':v===5?'#3a9a3a':v===6?'#6a6a78':'#ecdcb0';
     mctx.fillRect(x*cs,y*cs,cs+.5,cs+.5);
   }
-  for(const it of L.items){if(L.explored[it.y*N+it.x]&&Math.abs(it.x-P.tx)+Math.abs(it.y-P.ty)<=4){mctx.fillStyle='#c08a10';mctx.fillRect(it.x*cs+cs*.3,it.y*cs+cs*.3,cs*.4,cs*.4);}}
+  for(const it of L.items){if(L.explored[it.y*N+it.x]&&(Math.abs(it.x-P.tx)+Math.abs(it.y-P.ty)<=4||it.t==='silberschluessel'||it.t==='schluessel')){mctx.fillStyle='#c08a10';mctx.fillRect(it.x*cs+cs*.3,it.y*cs+cs*.3,cs*.4,cs*.4);}}
   if(L.trader&&L.explored[L.trader.y*N+L.trader.x]){mctx.fillStyle='#8a5a10';mctx.fillRect(L.trader.x*cs,L.trader.y*cs,cs,cs);}
   for(const m of L.monsters){if(!m.dead&&Math.abs(m.tx-P.tx)+Math.abs(m.ty-P.ty)<=5&&L.explored[m.ty*N+m.tx]){mctx.fillStyle=m.neutral?'#c08a10':'#d02020';mctx.beginPath();mctx.arc(m.x*cs,m.y*cs,cs*.38,0,7);mctx.fill();}}
   mctx.save();mctx.translate(P.x*cs,P.y*cs);mctx.rotate(P.ang+PI/2);mctx.fillStyle='#b01818';
@@ -2259,6 +2407,7 @@ function codeScreen(paused){
 }
 const resLabel=()=>'3D-Auflösung: '+(OPT.res==='auto'?'Auto ('+W+'×'+H+')':OPT.res+'×'+Math.round(OPT.res*.625)+(OPT.res===320?' (Retro)':''));
 const smoothLabel=()=>'Bildschärfe: '+(OPT.smooth?'weich':'Pixel');
+const mobLabel=()=>'Ansicht: '+({auto:'Automatisch',an:'Handy',aus:'Computer'})[OPT.mob];
 const uiLabel=()=>'Oberfläche: '+(OPT.uimax==='auto'?'Auto (Fenster füllen)':'höchstens '+String(OPT.uimax).replace('.',',')+'×');
 function optionsScreen(paused){
   const row=(id,l,v)=>'<div class="opt"><label for="'+id+'">'+l+'</label><input id="'+id+'" type="range" min="0" max="100" value="'+Math.round(v*100)+'"><output id="'+id+'o">'+Math.round(v*100)+' %</output></div>';
@@ -2266,6 +2415,7 @@ function optionsScreen(paused){
     {t:soundLabel,cb:b=>{toggleSound();b.textContent=soundLabel();}},
     {t:resLabel(),cb:b=>{const l=['auto',...RESL];OPT.res=l[(l.indexOf(OPT.res)+1)%l.length];saveOpts();window.fitUI&&window.fitUI();b.textContent=resLabel();}},
     {t:smoothLabel(),cb:b=>{OPT.smooth=!OPT.smooth;saveOpts();applyRes();b.textContent=smoothLabel();}},
+    {t:mobLabel(),cb:b=>{const l=['auto','an','aus'];OPT.mob=l[(l.indexOf(OPT.mob)+1)%3];saveOpts();window.fitUI&&window.fitUI();b.textContent=mobLabel();}},
     {t:uiLabel(),cb:b=>{const l=['auto',1,1.5,2,3];OPT.uimax=l[(l.indexOf(OPT.uimax)+1)%l.length];if(OPT.uimax===undefined)OPT.uimax='auto';saveOpts();window.fitUI&&window.fitUI();b.textContent=uiLabel();}},
     {t:'Zurück',cb:()=>menu(paused)}]);
   for(const [id,key] of [['oMaster','master'],['oMusic','music'],['oSfx','sfx']]){
@@ -2548,6 +2698,7 @@ function canTalk(){if(G.state!=='play')return null;const t=monsterAhead(3).targe
 function interact(){
   if(G.state!=='play')return;
   if(canShop()){openInv(true);return;}
+  if(facingCamp()){openCamp();return;}
   if(canRecruit()){openRecruit();return;}
   const t=canTalk();if(t){openTalk(t);return;}
   {const fx=P.tx+DX[P.f],fy=P.ty+DY[P.f];if(tileAt(fx,fy)===8){searchWall(fx,fy);return;}}
@@ -2679,6 +2830,7 @@ function pauseToggle(){
   else if(G.state==='pause'){G.state='play';hideScreen();}
 }
 $('menuBtn').addEventListener('click',()=>{audioInit();if(G.state==='inv')closeInv();else pauseToggle();});
+$('campBtn').addEventListener('click',()=>{audioInit();if(G.state==='camp')closeCamp();else campPlace();});
 $('mapBtn').addEventListener('click',()=>{audioInit();if(G.state==='map')closeMap();else openMap();});
 $('invBtn').addEventListener('click',()=>{audioInit();if(G.state==='inv')closeInv();else openInv(canShop());});
 
@@ -2705,6 +2857,7 @@ window.addEventListener('keydown',e=>{
     if(c==='ArrowDown'||c==='ArrowUp'){const bs=navBtns();let i=bs.indexOf(document.activeElement);i=(i+(c==='ArrowDown'?1:bs.length-1))%bs.length;if(bs[i])bs[i].focus();}
     else if((c==='Escape'||c==='KeyP')&&G.state==='pause')pauseToggle();
     else if(G.state==='map'&&(c==='Escape'||c==='Tab'||c==='KeyN'))closeMap();
+    else if(G.state==='camp'&&(c==='Escape'||c==='Digit5'))closeCamp();
     return;
   }
   if(c==='Tab'){openMap();return;}
@@ -2714,7 +2867,8 @@ window.addEventListener('keydown',e=>{
   if(c==='KeyP'||c==='Escape'){pauseToggle();return;}
   if(c==='KeyN'){toggleSound();return;}
   if(G.state!=='play')return;
-  if(c.startsWith('Digit')){const n=+c.slice(5)-1;if(n>=0&&n<4)selectHero(n);}
+  if(c==='Digit5'){campPlace();}
+  else if(c.startsWith('Digit')){const n=+c.slice(5)-1;if(n>=0&&n<4)selectHero(n);}
   else if(c==='KeyZ')cast(selHero(),0);else if(c==='KeyX')cast(selHero(),1);else if(c==='KeyC')cast(selHero(),2);
   else if(c==='KeyI')openInv(canShop());else if(c==='KeyK')openInv(false,'charakter');else if(c==='KeyB')openInv(false,'zauberbuch');else if(c==='KeyG')openInv(false,'gruppe');else if(c==='KeyF'||c==='Enter'||c==='KeyT')interact();
   else if(c==='KeyR')useSupply('apfel');else if(c==='KeyU')useSupply('fleisch');else if(c==='KeyO')useSupply('wasser');else if(c==='KeyJ')useSupply('verband');else if(c==='KeyL')useSupply('gegengift');
@@ -2870,13 +3024,16 @@ function bootScene(){
 }
 bootScene();
 requestAnimationFrame(frame);
-window.__game={G,P,newGame,killHero,bossPhase,setRes,applyRes,OPT,useSupply,setIll,woundCheck,illTick,hurtMonster,attack,mkMonster,rayLine,acceptQuest,openRecruit,hireRecruit,addRecruit,canJoin,arrive,enterLevel};
+window.__game={campPlace,openCamp,campCook,campRest,G,P,newGame,killHero,bossPhase,setRes,applyRes,OPT,useSupply,setIll,woundCheck,illTick,hurtMonster,attack,mkMonster,rayLine,acceptQuest,openRecruit,hireRecruit,addRecruit,canJoin,arrive,enterLevel};
 
 /* Bild-HUD: skaliert auf Fenstergröße, auf kleinen Bildschirmen bleibt das klassische HUD */
 (function(){
   const app=document.getElementById('app'),box=document.getElementById('stagebox');
   function fit(){
     const w=innerWidth,hh=innerHeight;
+    const mob=OPT.mob==='an'||(OPT.mob!=='aus'&&Math.min(w,hh)<=520);
+    app.classList.toggle('mob',mob);app.classList.toggle('mobl',mob&&w>hh);document.documentElement.classList.toggle('mobv',mob);
+    if(mob){app.classList.remove('hudimg');box.style.width='';box.style.height='';app.style.removeProperty('--k');return;}
     if(w<980||hh<520){app.classList.remove('hudimg');box.style.width='';box.style.height='';app.style.removeProperty('--k');return;}
     let k=Math.min((w-8)/1344,(hh-8)/796);if(typeof OPT.uimax==='number')k=Math.min(k,OPT.uimax);
     app.classList.add('hudimg');app.style.setProperty('--k',k.toFixed(4));
