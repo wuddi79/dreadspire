@@ -1257,6 +1257,7 @@ function newGame(opts){
   {const rs=RECRUITS.slice(0,8).map((r,i)=>i).sort(()=>Math.random()-.5);
    for(let i=1;i<LASTLV;i++){const L=G.levels[i];if(L.recruitPos)L.recruit={x:L.recruitPos.x,y:L.recruitPos.y,idx:rs[i-1],joined:false};}}
   const hero=opts.hero||mkHeroes()[0];
+  {const L0=G.levels[0];L0.recruits=L0.recruits.filter(R=>RECRUITS[R.idx].k!==hero.k);}
   G.heroes=[hero];hero.i=0;G.leadAl={o:hero.al.o,m:hero.al.m};G.tut={on:!!opts.tut,done:{}};TQ.length=0;
   G.sel=0;G.keys=0;G.silver=0;G.torch=0;G.maxLv=1;G.scored=false;P.wasDark=false;G.heal=1;G.manaP=1;G.gold=80;G.bag=[];G.scrolls=[];G.reserve=[];G.mat={erz:0,haut:0,kristall:0};G.food={apfel:2,fleisch:0,roh:0,wasser:2};G.bandage=1;G.antidote=0;G.kills=0;G.time=0;G.buff={rage:0,haut:0,schild:0};
   G.fx=[];G.floaters=[];G.log=[];G.flash=0;
@@ -1370,7 +1371,7 @@ const TUTX={
   kill:['Erfahrung','Besiegte Gegner geben Erfahrung. Bei einem Stufenaufstieg gibt es Punkte, die ihr mit <kbd>K</kbd> auf Stärke, Vitalität, Geist und Geschick verteilt.'],
   locked:['Verschlossen','Diese Tür ist verschlossen. Habt ihr den Schlüssel aus dem ersten Raum?'],
   map:['Karte','<kbd>Tab</kbd> öffnet die Karte. Dort setzt ihr Markierungen und seht eure Aufträge.'],
-  recruit:['Gefährten','Hier warten friedliche Abenteurer. Lauft auf sie zu, um zu sprechen. Jeder hat eine feste Gesinnung. Wer in Gut und Böse das Gegenteil von eurer Gesinnung ist, schließt sich nicht an. In der Gruppe ist Platz für vier, weitere warten im Lager (<kbd>G</kbd>).'],
+  recruit:['Gefährten','Hier warten friedliche Abenteurer. Lauft auf sie zu, um zu sprechen. Jeder hat eine feste Gesinnung, die ihr in der Gruppe auch zu spüren bekommt. Hier warten die drei Klassen, die ihr selbst nicht seid, damit eure Gruppe aus Krieger, Dieb, Magier und Kleriker bestehen kann. In der Gruppe ist Platz für vier, weitere warten im Lager (<kbd>G</kbd>).'],
   trader:['Händler','Borin handelt mit Ausrüstung und vergibt Aufträge. Lauft in ihn hinein oder drückt <kbd>F</kbd>. Im Reiter Aufträge nehmt ihr den Auftrag an.'],
   secret:['Geheimwand','Manche Wände verbergen Kammern. Mit <kbd>F</kbd> tastet ihr eine Wand ab. Ein Dieb findet Geheimnisse leichter.'],
   food:['Proviant','Kisten enthalten Essen, Verbände und Gegengift. Essen füllt Leben: <kbd>R</kbd> Apfel, <kbd>U</kbd> Fleisch, <kbd>O</kbd> Wasser, wirkt auf den gewählten Helden. Rohes Fleisch von Tieren kann vergiften.'],
