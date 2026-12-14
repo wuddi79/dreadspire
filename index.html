@@ -64,7 +64,9 @@ button:disabled{opacity:.4;cursor:default}
 .vbar i{position:absolute;left:0;right:0;bottom:0;display:block}
 .vbar.hp i{background:linear-gradient(90deg,#ff5a4a,#a01c1c 60%,#7a1010)}.vbar.mp i{background:linear-gradient(90deg,#6aa0ff,#2a52c0 60%,#1e3c90)}
 .hexb{margin-left:auto;align-self:flex-end;width:34px;height:38px;position:relative;display:grid;place-items:center;background:#a8884c;clip-path:polygon(50% 0,100% 24%,100% 76%,50% 100%,0 76%,0 24%)}
-.hexb::before{content:'';position:absolute;inset:2px;background:linear-gradient(#3a2f22,#17110c);clip-path:inherit}
+.hexb::before{display:none}
+.hexb{background:none!important;clip-path:none!important}
+.hexb .mx{width:80%;height:84%;display:block;filter:drop-shadow(0 1px 1px #000)}
 .hexb .mx{position:relative;font-family:var(--fd);font-weight:700;font-size:11.5px;color:#f0dcb0}
 .wbar{position:relative;height:17px;margin-top:5px;background:#050403;border:1px solid #6a5636;box-shadow:inset 0 0 5px #000;display:flex;align-items:center;justify-content:space-between;padding:0 5px;font-size:12px;font-variant-numeric:tabular-nums;font-weight:700;text-shadow:0 1px 1px #000}
 .wbar i{position:absolute;left:0;top:0;bottom:0;display:block;background:linear-gradient(#f0605a,#b02222 55%,#7a1414)}
@@ -210,8 +212,8 @@ table.sc{margin:8px auto;border-collapse:collapse;font-size:13px}table.sc td,tab
 .hudimg .hero .portrait{position:absolute;left:12px;top:34px;width:79px;height:79px;border:2px solid #050403;box-shadow:0 0 0 2px #8a7048,inset 0 0 6px #000}
 .hudimg .vbar{position:absolute;top:36px;width:13px;height:77px}
 .hudimg .vbar.hp{left:100px}.hudimg .vbar.mp{left:121px}
-.hudimg .hexb{position:absolute;left:133px;top:78px;width:43px;height:47px;margin:0}
-.hudimg .hexb .mx{font-size:14px}
+.hudimg .hexb{position:absolute;left:141px;top:76px;width:30px;height:34px;margin:0}
+.hudimg .hexb .mx{width:100%;height:100%}
 .hudimg .wbar{position:absolute;left:12px;top:123px;width:155px;height:19px;margin:0;font-size:14px}
 .hudimg .cdline{position:absolute;left:12px;top:116px;width:79px;height:3px;margin:0;border:0}
 .hudimg .cdline.xp{left:12px;top:146px;width:155px;height:11px;border:1px solid #4a3a24}
@@ -244,6 +246,7 @@ table.sc{margin:8px auto;border-collapse:collapse;font-size:13px}table.sc td,tab
 .ccr h3{margin:2px 0 0;font:700 12px var(--fd);letter-spacing:.14em;text-transform:uppercase;color:#e0b858}
 .ccpv{width:84px;height:84px;border:2px solid #050403;box-shadow:0 0 0 2px #8a7048;flex:none}
 .cctop{display:flex;gap:12px;align-items:center}.cctc{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
+.ccrow{display:grid;grid-template-columns:auto repeat(3,1fr);gap:5px;align-items:center}.ccrow .ccl{font:700 11px var(--fd);letter-spacing:.1em;text-transform:uppercase;color:#e0b858}.ccrow .ccb{font-size:12px;padding:6px 2px}
 .ccrow4{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.ccrow4 .ccb{font-size:11px;padding:7px 2px}
 .cch1{font-size:1.15rem;margin:0 0 4px;text-align:center}
 .scr.ccw{padding:0 26px}
@@ -430,6 +433,8 @@ html.mobv body{padding:0!important;margin:0!important}
  <p class="story">Die großen Gegner haben eine Lebensleiste am unteren Bildrand. Holt ein Boss zum Schlag aus („SCHLAG!“), tretet einen Schritt zurück: Dann geht der Erdstoß ins Leere. Ein Schutzschild (blaue Leiste) schluckt fast allen Schaden, wartet ihn ab. Der Knochenfürst und der Nachtmahr stehen nach dem ersten Tod noch einmal auf, Nachtmahr und Zendrak teleportieren sich hinter euch.</p>
  <h1 style="font-size:1.05rem;margin-top:14px">Handy</h1>
  <p class="story">Auf kleinen Bildschirmen schaltet das Spiel automatisch auf die Handy-Ansicht: große Tasten zum Drehen, Gehen und Angreifen, eine schmale Gruppenleiste (Antippen wählt den Helden), Zauber darunter und Vorräte zum Antippen. Inventar, Karte, Lager und Menü liegen in der Leiste oben. Im Menü unter Optionen stellt ihr die Ansicht auf Automatisch, Handy oder Computer. Quer gehalten sitzen die Tasten links und die Gruppe rechts.</p>
+ <h1 style="font-size:1.05rem;margin-top:14px">Aufstellung</h1>
+ <p class="story">Im Reiter Gruppe (Taste G) schiebt ihr jeden Helden mit „▲ vor“ und „▼ zurück“ auf einen anderen Platz. Gegner treffen den vorderen Platz am häufigsten (38 %), dann 26 %, 20 % und hinten nur 16 %. Magier und Kleriker gehören also nach hinten.</p>
  <h1 style="font-size:1.05rem;margin-top:14px">Lager</h1>
  <p class="story">Mit der Taste 5 (oder dem Knopf „Lager“) schlagt ihr auf einem freien Nachbarfeld ein Lagerfeuer auf, solange keine Feinde in der Nähe sind. Am Feuer bratet ihr rohes Fleisch zu sicherem Fleisch. Rasten kostet einen Apfel oder ein Stück Fleisch und eine Wasserflasche, heilt etwa die Hälfte der Leben und füllt Mana, aber nachts droht manchmal ein Überfall. Pro Ebene gibt es ein Lager. Ein neues Feuer versetzt das alte.</p>
  <h1 style="font-size:1.05rem;margin-top:14px">Erfahrung, Zauber und Verhandeln</h1>
@@ -505,9 +510,10 @@ function bfs(map,N,sx,sy,blockDoors){
   return d;
 }
 
-function genLevel(lv,seed){
+function genLevel(lv,seed,size){
+  size=size||1;
   const rnd=mulberry32(seed*7919+lv*104729);
-  const N=[0,21,23,25,27,29,31,33,35][lv];
+  let N=Math.round([0,21,23,25,27,29,31,33,35][lv]*size);if(N%2===0)N++;
   const map=new Uint8Array(N*N).fill(1);
   // Labyrinth (Backtracker)
   const st=[[1,1]];map[N+1]=0;
@@ -519,7 +525,7 @@ function genLevel(lv,seed){
     map[(y+DY[k])*N+x+DX[k]]=0;map[(y+DY[k]*2)*N+x+DX[k]*2]=0;st.push([x+DX[k]*2,y+DY[k]*2]);
   }
   // Schleifen
-  let loops=8+lv*3,tries=0;
+  let loops=Math.round((8+lv*3)*size*size),tries=0;
   while(loops>0&&tries++<800){
     const x=1+((rnd()*(N-2))|0),y=1+((rnd()*(N-2))|0);
     if(((x+y)&1)!==1||map[y*N+x]!==1)continue;
@@ -528,7 +534,7 @@ function genLevel(lv,seed){
     if(a===0&&b===0){map[y*N+x]=0;loops--;}
   }
   // Räume
-  for(let r=0;r<2+Math.min(lv,6);r++){
+  for(let r=0;r<Math.round((2+Math.min(lv,6))*size*size);r++){
     const w=3+2*((rnd()*2)|0),h=3+2*((rnd()*2)|0);
     const x0=1+2*((rnd()*(N-w)/2)|0),y0=1+2*((rnd()*(N-h)/2)|0);
     for(let y=y0;y<y0+h;y++)for(let x=x0;x<x0+w;x++)map[y*N+x]=0;
@@ -589,7 +595,7 @@ function genLevel(lv,seed){
   // Dunkelzonen (ab Ebene 3)
   const dark=new Uint8Array(N*N);let anyDark=false;
   if(lv>=3){
-    const zones=lv>=6?2:1;
+    const zones=(lv>=6?2:1)*Math.floor(size);
     for(let z=0,tr=0;z<zones&&tr<300;tr++){
       const cx=3+((rnd()*(N-6))|0),cy=3+((rnd()*(N-6))|0);
       if(d2[cy*N+cx]<8)continue;
@@ -598,11 +604,12 @@ function genLevel(lv,seed){
     }
   }
   const L={lv,N,map,dist:d2,D,P,start,rnd,items:[],monsters:[],gate,vault,gate2,vault2,secrets,dark:anyDark?dark:null,traps:[],tele:null,plate:null,recruitPos:null};
-  populate(L);
+  populate(L,size);
   return L;
 }
 
-function populate(L){
+function populate(L,size){
+  size=size||1;const M=Math.max(1,size*size*.75),K=n=>Math.max(1,Math.round(n*M));
   const {N,map,dist,rnd,lv}=L;
   const pool=[];
   for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){
@@ -631,13 +638,13 @@ function populate(L){
   }
   const addItem=(t,min)=>{const c=take(min);if(c)L.items.push({x:c.x,y:c.y,t});};
   addItem('schluessel',Math.floor(maxd*0.5));
-  for(let i=0;i<2+lv;i++)addItem('heiltrank',3);
-  for(let i=0;i<1+(lv>1?1:0)+(lv>2?1:0);i++)addItem('manatrank',3);
-  for(let i=0;i<4+lv;i++)addItem('gold',3);
-  for(let i=0;i<2+lv;i++)addItem('beute',2);
-  for(let i=0;i<2;i++)addItem('erz',3);
-  addItem('haut',3);addItem('haut',3);addItem('kristall',3);
-  for(let i=0;i<2+(lv>3?1:0);i++)addItem('kiste',3);
+  for(let i=0;i<K(2+lv);i++)addItem('heiltrank',3);
+  for(let i=0;i<K(1+(lv>1?1:0)+(lv>2?1:0));i++)addItem('manatrank',3);
+  for(let i=0;i<K(4+lv);i++)addItem('gold',3);
+  for(let i=0;i<K(2+lv);i++)addItem('beute',2);
+  for(let i=0;i<K(2);i++)addItem('erz',3);
+  for(let i=0;i<K(2);i++)addItem('haut',3);for(let i=0;i<K(1);i++)addItem('kristall',3);
+  for(let i=0;i<K(2+(lv>3?1:0));i++)addItem('kiste',3);
   if(lv>1)addItem('kristall',3);
   // Druckplatte, Fallen, Teleporter
   if(L.gate){const c=take(4);if(c)L.plate={x:c.x,y:c.y,used:false};}
@@ -652,14 +659,14 @@ function populate(L){
   }
   for(const sc of L.secrets||[]){L.items.push({x:sc.bx,y:sc.by,t:'beute'},{x:sc.bx,y:sc.by,t:'gold'},{x:sc.bx,y:sc.by,t:'erz'},{x:sc.bx,y:sc.by,t:'kristall'});}
   if(L.dark){for(let i=0;i<2;i++)addItem('fackel',3);}
-  for(let i=0;i<(lv>=2?2:1);i++)addItem('notiz',2);
+  for(let i=0;i<K(lv>=2?2:1);i++)addItem('notiz',2);
   const KINDS=['spikes','gas','fall','alarm'];
-  for(let i=0;i<Math.min(lv+1,7);i++){const c=take(3);if(c)L.traps.push({x:c.x,y:c.y,k:KINDS[(rnd()*4)|0],rev:false,done:false,chk:false});}
+  for(let i=0;i<K(Math.min(lv+1,7));i++){const c=take(3);if(c)L.traps.push({x:c.x,y:c.y,k:KINDS[(rnd()*4)|0],rev:false,done:false,chk:false});}
   if(lv>=2){const a=take(4),b=take(Math.max(8,Math.floor(maxd*0.6)));if(a&&b)L.tele={a:{x:a.x,y:a.y},b:{x:b.x,y:b.y}};}
   const sp=SPAWNS[lv];
-  for(const id in sp)for(let i=0;i<sp[id];i++){
+  for(const id in sp){const T0=MTYPEN[id],cnt=(T0&&T0.mini)?sp[id]*Math.floor(size):K(sp[id]);for(let i=0;i<cnt;i++){
     const c=take(7);if(c)L.monsters.push({t:id,x:c.x,y:c.y});
-  }
+  }}
   if(lv===LASTLV){
     L.monsters.push({t:'zendrak',x:L.D.x,y:L.D.y});
     L.items.push({x:L.D.x,y:L.D.y,t:'blutstein'});
@@ -1245,11 +1252,13 @@ function mkTutorial(){
     zones:[{id:'door',x:5,y:2,r:1},{id:'locked',x:11,y:9,r:1},{id:'map',x:13,y:9,r:1},{id:'recruit',x:16,y:8,r:3},{id:'trader',x:17,y:9,r:2},{id:'secret',x:16,y:11,r:1},{id:'stairs',x:13,y:17,r:2}]};
   return L;
 }
+const DSIZE=[{n:'Normal',f:1,d:'Die klassische Größe für eine Gruppe.'},{n:'Groß',f:1.5,d:'Etwa anderthalbfache Kantenlänge, ungefähr doppelt so viele Gegner und Beute. Gut für größere Gruppen.'},{n:'Riesig',f:2,d:'Doppelte Kantenlänge, rund dreimal so viele Gegner und mehrere Bosse pro Ebene. Ein langer Marsch.'}];
 function newGame(opts){
   opts=opts||{};
   G.seed=(Math.random()*1e6)|0;
   G.levels=[mkTutorial()];
-  for(let i=1;i<=LASTLV;i++)G.levels.push(genLevel(i,G.seed));
+  G.size=opts.size||0;
+  for(let i=1;i<=LASTLV;i++)G.levels.push(genLevel(i,G.seed,DSIZE[G.size].f));
   for(let i=0;i<=LASTLV;i++){const L=G.levels[i];L.explored=new Uint8Array(L.N*L.N);
     L.monsters=L.monsters.map(m=>mkMonster(m.t,m.x,m.y));L.items=L.items.map(it=>({x:it.x,y:it.y,t:it.t}));L.shop=genShop(Math.max(1,i));L.scrolls=genScrolls();L.marks={};
     L.quests=i?genQuests(i,L):[{k:'kill',t:'ratte',n:2,prog:0,state:0,txt:'Erlegt 2 Riesenratten im Vorhof.',gold:40,xp:30,mat:'erz',matn:1}];}
@@ -2155,6 +2164,13 @@ function drawMini(){
 // ---------- Oberfläche ----------
 let uiDirty=true;
 const cards=[];
+const crest=(col,glyph)=>'<svg viewBox="0 0 24 28" width="100%" height="100%" aria-hidden="true"><path d="M12 1.5 22 5v9c0 6-4.2 10-10 12.5C6.2 24 2 20 2 14V5z" fill="'+col+'" stroke="#f0dcb0" stroke-width="1.6" stroke-linejoin="round"/>'+glyph+'</svg>';
+const CREST={
+  krieger:crest('#8a1c1c','<path d="M12 5v13M8.5 16h7M12 19.5v2" stroke="#f4e6c0" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M12 4l1.8 3H10.2z" fill="#f4e6c0"/>'),
+  dieb:crest('#1f5a34','<path d="M8 7l8 11M16 7l-8 11" stroke="#f4e6c0" stroke-width="1.9" stroke-linecap="round"/><path d="M6.6 17.2l2.6-.6.6 2.4zM17.4 17.2l-2.6-.6-.6 2.4z" fill="#f4e6c0"/>'),
+  magier:crest('#27408f','<path d="M12 4.5l2.1 5.2 5.4.4-4.1 3.5 1.3 5.4L12 16.1 7.3 19l1.3-5.4-4.1-3.5 5.4-.4z" fill="#f4e6c0"/>'),
+  kleriker:crest('#8a6a1c','<path d="M12 5v15M6.5 10.5h11" stroke="#fff4d0" stroke-width="3" stroke-linecap="round"/>')
+};
 function buildCards(){
   const hc=$('heroes');hc.innerHTML='';cards.length=0;
   G.heroes.forEach((h,i)=>{
@@ -2181,7 +2197,7 @@ function updateUI(){
     const c=cards[i];if(!c)return;
     c.n.textContent=h.name;c.lv.textContent=h.cls+' '+h.level+(h.pts+h.sps>0?' ★':'');c.xp.style.width=(h.level>=MAXLV?100:100*h.xp/h.next)+'%';
     c.hp.style.height=(100*h.hp/h.maxHp)+'%';c.mp.style.height=(100*h.mana/h.maxMana)+'%';
-    c.hpt.textContent=Math.ceil(h.hp);c.mpt.textContent=Math.floor(h.mana);c.hw.style.width=Math.max(0,100*h.hp/h.maxHp)+'%';c.mx.textContent=h.maxHp;
+    c.hpt.textContent=Math.ceil(h.hp);c.mpt.textContent=Math.floor(h.mana);c.hw.style.width=Math.max(0,100*h.hp/h.maxHp)+'%';if(c.mxk!==h.k){c.mxk=h.k;c.mx.innerHTML=CREST[h.k]||CREST.krieger;}c.mx.title='Klasse: '+(h.cls||h.k)+' · max. Leben '+h.maxHp;
     c.cd.style.width=h.cdMax?(100*(1-h.cd/h.cdMax))+'%':'100%';
     c.el.classList.toggle('sel',i===G.sel);c.el.classList.toggle('dead',!h.alive);c.el.classList.toggle('psn',h.poison>0);{const t=h.poison>0?'Vergiftet':h.ill?ILLN[h.ill.k]:'';if(c.ill.textContent!==t)c.ill.textContent=t;c.ill.className='ill'+(t?' on':'')+(h.poison>0?' g':h.ill?' '+h.ill.k:'');}
     if(h.dmgShow){c.dn.textContent='-'+h.dmgShow.n;c.dn.style.opacity=Math.max(0,1-h.dmgShow.t/800);c.dn.style.transform='translateY('+(-h.dmgShow.t/40)+'px)';if(h.dmgShow.t>800)h.dmgShow=null;}
@@ -2285,7 +2301,7 @@ const CCINFO={krieger:'Robust im Nahkampf. Zauber: Wuchtschlag, Kampfruf, Eisern
 const CCNAMES={krieger:['Aldric','Brenna'],magier:['Ezra','Mira'],kleriker:['Tobias','Selena'],dieb:['Jorin','Kira']};
 const CCATTR=[['str','Stärke','+1 Waffenschaden'],['vit','Vitalität','+8 Leben'],['int','Geist','+4 Mana, +2 Zauberschaden'],['dex','Geschick','2 % kürzere Angriffspause (höchstens +5)']];
 function createScreen(paused){
-  const CC={k:'krieger',sex:'m',o:2,m:2,pts:6,st:{str:0,vit:0,int:0,dex:0},tut:true,name:''};
+  const CC={k:'krieger',sex:'m',o:2,m:2,pts:6,st:{str:0,vit:0,int:0,dex:0},tut:true,name:'',size:0};
   const defName=()=>CCNAMES[CC.k][CC.sex==='w'?1:0];
   const build=()=>{
     const d=HERO_DEF.find(x=>x.k===CC.k);
@@ -2294,7 +2310,7 @@ function createScreen(paused){
     recompute(h);h.hp=h.maxHp;h.mana=h.maxMana;return h;
   };
   showMenu('<h1 class="cch1">Euer Held</h1>',[
-    {t:'Abenteuer beginnen',cb:()=>{const h=build();newGame({hero:h,tut:CC.tut});}},
+    {t:'Abenteuer beginnen',cb:()=>{const h=build();newGame({hero:h,tut:CC.tut,size:CC.size});}},
     {t:'Zurück',cb:()=>diffScreen(paused)}]);
   scrWrap.classList.add('inv','ccw');
   const box=mk('div','cc');
@@ -2333,9 +2349,12 @@ function createScreen(paused){
     for(const m of [2,1,0]){const b=mk('button','nav ccc ccg','');b.type='button';b.title=alName({o,m});b.addEventListener('click',()=>{CC.o=o;CC.m=m;refresh();});grid.append(b);cells[o+''+m]=b;}}
   right.append(grid);
   const alT=mk('p','ccinfo alt');right.append(alT);
-  right.append(mk('p','ccinfo','Wer in Gut und Böse das Gegenteil eurer Gesinnung ist, schließt sich euch nicht an. Neutrale Helden nehmen jeden auf.'));
+  right.append(mk('p','ccinfo','Auch Gefährten mit gegensätzlicher Gesinnung schließen sich euch an. Ihre Gesinnung beeinflusst aber, wie gut die Gruppe zusammenspielt.'));
   const tl=mk('label','cctut');const cb=document.createElement('input');cb.type='checkbox';cb.checked=true;cb.id='ccTut';cb.addEventListener('change',()=>{CC.tut=cb.checked;});
   tl.append(cb,document.createTextNode(' Tutorial im Vorhof spielen'));right.append(tl);
+  {const sr=mk('div','ccrow');sr.append(mk('span','ccl','Dungeongröße'));const sb=[];
+   DSIZE.forEach((d,i)=>{const b=mk('button','nav ccb',d.n);b.type='button';b.addEventListener('click',()=>{CC.size=i;sb.forEach((x,j)=>x.className='nav ccb'+(CC.size===j?' sel':''));sd.textContent=DSIZE[i].d;});sb.push(b);sr.append(b);});
+   const sd=mk('p','ccinfo',DSIZE[0].d);sb[0].className='nav ccb sel';right.append(sr,sd);}
   box.append(left,right);scrBody.append(box);
   function refresh(){
     const h=build();
@@ -2503,6 +2522,13 @@ function buyScroll(i){
   if(G.gold<p){SFX.locked();imsg('Nicht genug Gold ('+p+' nötig).','bad');return;}
   G.gold-=p;if(V.mon)V.mon.taken=(V.mon.taken||0)+p;G.scrolls.push(id);V.scrolls.splice(i,1);SFX.pickup();renderInv(true);imsg('Zauberrolle "'+S.n+'" gekauft. Im Zauberbuch lesen.','good');uiDirty=true;
 }
+function moveHero(slot,d){
+  const t=slot+d;if(t<0||t>=G.heroes.length)return;
+  const a=G.heroes[slot],b=G.heroes[t];G.heroes[slot]=b;G.heroes[t]=a;a.i=t;b.i=slot;
+  if(G.sel===slot)G.sel=t;else if(G.sel===t)G.sel=slot;
+  INV.hero=t;buildCards();uiDirty=true;SFX.pickup();renderInv(true);
+  imsg(a.name+' steht jetzt auf Platz '+(t+1)+(t===0?' (vorne, bekommt die meisten Treffer)':t===G.heroes.length-1?' (hinten, am besten geschützt)':'')+'.','good');
+}
 function swapHero(slot,ri){
   const a=G.heroes[slot],b=G.reserve[ri];if(!a||!b)return;
   G.heroes[slot]=b;G.reserve[ri]=a;b.i=slot;a.i=-1;b.cd=0;
@@ -2623,9 +2649,13 @@ function renderInv(keep){
     });
     r.append(list);body.append(r);
   }else if(INV.tab==='gruppe'){
-    const r=mk('div','icol full');r.append(mk('h3',null,'Aktive Gruppe · Lager '+G.reserve.length+'/4 · Wählt oben den Platz (1–4), dann den Gefährten aus dem Lager'));
+    const r=mk('div','icol full');r.append(mk('h3',null,'Aktive Gruppe · Platz 1 vorne bekommt die meisten Treffer, Platz 4 ist am besten geschützt · Lager '+G.reserve.length+'/4'));
     const list=mk('div','ilist');
-    G.heroes.forEach((h,i)=>{const row=mk('div','irow slotrow'+(i===INV.hero?' sel':''));row.append(mk('span','sl','Platz '+(i+1)),mk('span','in',h.name+' · '+h.cls+' '+h.level),mk('span','is','Leben '+Math.ceil(h.hp)+'/'+h.maxHp+' · Mana '+Math.floor(h.mana)+'/'+h.maxMana),mk('span','ir',h.alive?'':'gefallen'));list.append(row);});
+    G.heroes.forEach((h,i)=>{const row=mk('div','irow slotrow'+(i===INV.hero?' sel':''));row.append(mk('span','sl','Platz '+(i+1)),mk('span','in',h.name+' · '+h.cls+' '+h.level),mk('span','is','Leben '+Math.ceil(h.hp)+'/'+h.maxHp+' · Mana '+Math.floor(h.mana)+'/'+h.maxMana),mk('span','ir',h.alive?'':'gefallen'));
+      const w=mk('div','mrow');row.style.flex='1';row.style.minWidth='0';w.append(row);
+      const up=mk('button','nav mkb','▲ vor'),dn=mk('button','nav mkb','▼ zurück');up.type=dn.type='button';
+      if(i===0)up.disabled=true;if(i===G.heroes.length-1)dn.disabled=true;
+      up.addEventListener('click',()=>moveHero(i,-1));dn.addEventListener('click',()=>moveHero(i,1));w.append(up,dn);list.append(w);});
     list.append(mk('div','dim pad','Im Lager (erholt sich langsam):'));
     if(!G.reserve.length)list.append(mk('div','dim pad','Niemand im Lager. Befreit Gefangene in den Sackgassen der Ebenen oder gewinnt Gefährten im Vorhof.'));
     G.reserve.forEach((h,ri)=>{const b=mk('button','nav irow'+(h.alive?'':' dim'));b.type='button';
@@ -2804,7 +2834,7 @@ function openMap(){
   const L=G.L,N=L.N;
   const qs=(L.quests||[]).map(q=>'<li>'+q.txt+' <b>'+(['nicht angenommen','läuft '+q.prog+'/'+q.n,'erfüllt, bei Borin abholen','erledigt'][q.state])+'</b></li>').join('');
   showMenu('<h1 style="font-size:1.1rem">'+(G.lv?'Ebene '+G.lv+': ':'')+LVN[G.lv]+'</h1><canvas id="mapCv" class="mapcv"></canvas><p class="story" style="font-size:12px">Klickt auf ein Feld für Markierungen (✕ rot, ! gelb, ? blau). Blau ▼ Treppe ab, grün ▲ Treppe auf, H Händler, ◎ Teleporter, △ Falle.</p><ul class="story" style="font-size:12px;text-align:left">'+qs+'</ul>',[{t:'Schließen',cb:closeMap}]);
-  const cv=$('mapCv'),cs=Math.max(7,Math.floor(Math.min(440,scr.clientWidth?scr.clientWidth-40:440)/N));cv.width=N*cs;cv.height=N*cs;
+  const cv=$('mapCv'),cs=Math.max(4,Math.min(Math.floor(Math.min(440,scr.clientWidth?scr.clientWidth-40:440)/N),Math.floor((innerHeight-300)/N)))||4;cv.width=N*cs;cv.height=N*cs;
   const g=cv.getContext('2d');
   const draw=()=>{
     g.fillStyle='#0b0806';g.fillRect(0,0,cv.width,cv.height);g.font='bold '+Math.floor(cs*.8)+'px sans-serif';g.textAlign='center';g.textBaseline='middle';
